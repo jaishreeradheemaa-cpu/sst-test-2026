@@ -2,728 +2,449 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TKY Pathshala — BSEB Class 10 Social Science Test (Set A, 2026)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TKY Pathshala — BSEB Class 10 Social Science Test (80 MCQs, 2026 Set A)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-canvas: #f4f6fb;
-      --ink: #0f172a;
-      --ink-muted: #64748b;
-      --brand: #312e81;
-      --brand-accent: #4f46e5;
-      --gold: #f59e0b;
-    }
-    html { scroll-behavior: smooth; }
-    body {
+    :root { --bg: #f5f7fb; --ink: #0f172a; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
       font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-canvas);
-      background-image: radial-gradient(rgba(79, 70, 229, 0.06) 1px, transparent 1px);
-      background-size: 22px 22px;
-      color: var(--ink);
-      -webkit-font-smoothing: antialiased;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
-    .font-mono-num {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      font-variant-numeric: tabular-nums;
-    }
-    .exam-no-select {
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-    }
+    .font-mono-num { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .exam-no-select { -webkit-user-select: none; user-select: none; }
     .lang-hi-only .text-en { display: none; }
     .lang-en-only .text-hi { display: none; }
-
-    /* Soft Card Elevation */
-    .surface-card {
-      background: #ffffff;
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow: 0 12px 36px -12px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
-    }
-
-    /* Option card transition */
-    .opt-card {
-      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .opt-card:hover {
-      border-color: #818cf8;
-      background-color: #f8fafc;
-      transform: translateY(-1px);
-    }
-    .opt-card.is-selected {
-      border-color: #4f46e5;
-      background-color: #eef2ff;
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
-    }
-
-    /* Palette Button */
-    .palette-btn {
-      transition: all 0.14s ease;
-    }
-    .palette-btn:hover { transform: scale(1.06); }
-
-    /* Timer Pulse */
-    @keyframes pulseDanger {
-      0%, 100% { background-color: #dc2626; box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
-      50% { background-color: #b91c1c; box-shadow: 0 0 0 7px rgba(220, 38, 38, 0); }
-    }
-    .timer-critical {
-      animation: pulseDanger 1.15s infinite;
-      color: #ffffff !important;
-      border-color: #dc2626 !important;
-    }
-
-    /* Subtle Hero Mesh */
     .hero-mesh {
       background:
-        radial-gradient(circle at 18% 18%, rgba(245, 158, 11, 0.22), transparent 42%),
-        radial-gradient(circle at 86% 80%, rgba(99, 102, 241, 0.35), transparent 48%),
+        radial-gradient(circle at 18% 18%, rgba(245, 158, 11, 0.22), transparent 44%),
+        radial-gradient(circle at 86% 80%, rgba(99, 102, 241, 0.36), transparent 50%),
         linear-gradient(155deg, #0b1120 0%, #17203f 55%, #1e1b4b 100%);
     }
-
-    /* Toast */
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .toast-enter { animation: toastIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
+    .opt-card { transition: background-color 0.14s ease, border-color 0.14s ease; -webkit-tap-highlight-color: transparent; }
+    .opt-card:active { transform: scale(0.992); }
+    .opt-card.is-selected { border-color: #4f46e5; background-color: #eef2ff; box-shadow: 0 0 0 1px #4f46e5 inset; }
+    @keyframes pulseDanger { 0%,100%{background-color:#dc2626;} 50%{background-color:#991b1b;} }
+    .timer-critical { animation: pulseDanger 1.1s infinite; color: #fff !important; border-color: #dc2626 !important; }
+    @keyframes toastIn { from{opacity:0;transform:translateY(12px);} to{opacity:1;transform:translateY(0);} }
+    .toast-enter { animation: toastIn 0.2s ease-out forwards; }
+    .exam-scroll-pad { padding-bottom: 90px; }
+    @media (min-width: 1024px) { .exam-scroll-pad { padding-bottom: 32px; } }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
-    /* Print */
     @media print {
-      body { background: #ffffff !important; background-image: none !important; }
+      body { background: #fff !important; }
       .no-print { display: none !important; }
       #view-report { padding: 0 !important; }
-      #report-card-sheet { box-shadow: none !important; border: 1.5px solid #cbd5e1 !important; border-radius: 12px !important; }
+      #report-card-sheet { box-shadow: none !important; border: 1.5px solid #cbd5e1 !important; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- TOAST STACK -->
-  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92vw] max-w-md pointer-events-none no-print"></div>
+  <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2 w-[90vw] max-w-sm pointer-events-none no-print"></div>
 
-  <!-- =========================================================
-       VIEW 1: REGISTRATION & STRICT INSTRUCTIONS (SPLIT LAYOUT)
-       ========================================================= -->
-  <div id="view-register" class="flex-1 flex items-center justify-center p-3 sm:p-6 lg:p-10">
-    <div class="w-full max-w-5xl surface-card rounded-[28px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+  <!-- VIEW 1: REGISTRATION & STRICT RULES -->
+  <div id="view-register" class="flex-1 flex items-center justify-center p-0 sm:p-6 lg:p-10 bg-white sm:bg-transparent">
+    <div class="w-full max-w-5xl bg-white sm:rounded-[28px] sm:shadow-xl sm:border sm:border-slate-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-screen sm:min-h-0">
 
-      <!-- LEFT BRANDING & EXAM META PANEL -->
-      <aside class="lg:col-span-5 hero-mesh text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-        <div class="space-y-6 relative z-10">
-          <!-- Brand Logo -->
+      <aside class="lg:col-span-5 hero-mesh text-white p-5 sm:p-8 flex flex-col justify-between">
+        <div class="space-y-5">
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-lg shadow-amber-500/20 shrink-0">
-              TKY
-            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-extrabold text-sm shadow">TKY</div>
             <div>
-              <div class="text-sm font-extrabold tracking-tight leading-none">TKY Pathshala</div>
-              <div class="text-[11px] text-amber-300/90 font-semibold mt-1 tracking-wide uppercase">Dahaad Batch 2027</div>
+              <div class="text-sm font-extrabold leading-none">TKY Pathshala</div>
+              <div class="text-[10px] text-amber-300 font-bold tracking-wider uppercase mt-1">Dahaad Batch 2027</div>
             </div>
           </div>
 
-          <!-- Paper Title -->
-          <div class="space-y-2.5 pt-2">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-indigo-100 backdrop-blur-sm">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-indigo-100">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              BSEB Annual 2026 • Code 111 • Set A
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
-              सामाजिक विज्ञान<br />
-              <span class="text-indigo-200 font-bold text-xl sm:text-2xl">Social Science Mock Test</span>
+              BSEB 2026 • Code 111 • Set A
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+              सामाजिक विज्ञान
+              <span class="block text-indigo-200 text-lg sm:text-xl font-bold mt-0.5">Social Science Objective Test</span>
             </h1>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Secondary School Examination (1st Sitting) — Complete bilingual test with instant Report Card &amp; integrity tracking.
-            </p>
           </div>
 
-          <!-- Key Stats Grid -->
-          <div class="grid grid-cols-3 gap-2.5 pt-1">
-            <div class="rounded-2xl bg-white/[0.07] border border-white/10 p-3 backdrop-blur-sm">
-              <div class="font-mono-num text-lg sm:text-xl font-extrabold text-amber-300 leading-none">80</div>
-              <div class="text-[10px] font-semibold text-slate-300 uppercase tracking-wider mt-1.5">Minutes</div>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="rounded-xl bg-white/[0.08] border border-white/10 p-3 text-center">
+              <div class="font-mono-num text-lg font-extrabold text-amber-300 leading-none">80</div>
+              <div class="text-[10px] font-semibold text-slate-300 uppercase mt-1">Minutes</div>
             </div>
-            <div class="rounded-2xl bg-white/[0.07] border border-white/10 p-3 backdrop-blur-sm">
-              <div class="font-mono-num text-lg sm:text-xl font-extrabold text-white leading-none">80</div>
-              <div class="text-[10px] font-semibold text-slate-300 uppercase tracking-wider mt-1.5">Full Marks</div>
+            <div class="rounded-xl bg-white/[0.08] border border-white/10 p-3 text-center">
+              <div class="font-mono-num text-lg font-extrabold text-white leading-none">80</div>
+              <div class="text-[10px] font-semibold text-slate-300 uppercase mt-1">MCQs / Marks</div>
             </div>
-            <div class="rounded-2xl bg-rose-500/20 border border-rose-400/30 p-3 backdrop-blur-sm">
-              <div class="font-mono-num text-lg sm:text-xl font-extrabold text-rose-200 leading-none">1x</div>
-              <div class="text-[10px] font-semibold text-rose-200 uppercase tracking-wider mt-1.5">Attempt</div>
-            </div>
-          </div>
-
-          <!-- Mini Blueprint -->
-          <div class="space-y-2 text-xs text-slate-300 border-t border-white/10 pt-4">
-            <div class="flex items-center justify-between">
-              <span>Section A • Objective MCQs</span>
-              <span class="font-bold text-white">Any 40 / 80 (40M)</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span>Section B • Subjective</span>
-              <span class="font-bold text-white">32 Qs (40M)</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span>Evaluation</span>
-              <span class="font-bold text-emerald-300">Instant Report Card</span>
+            <div class="rounded-xl bg-rose-500/20 border border-rose-400/30 p-3 text-center">
+              <div class="font-mono-num text-lg font-extrabold text-rose-200 leading-none">1x</div>
+              <div class="text-[10px] font-semibold text-rose-200 uppercase mt-1">Attempt</div>
             </div>
           </div>
         </div>
 
-        <!-- Bottom Footer -->
-        <div class="relative z-10 mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-          <span>Tarun Sir &amp; Alok Bhaiya</span>
-          <button type="button" id="btn-open-teacher-reg" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-amber-300 font-semibold transition">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            Teacher Panel
-          </button>
+        <div class="hidden lg:block pt-6 mt-6 border-t border-white/10 text-xs text-slate-300 space-y-2">
+          <div class="flex justify-between"><span>Total Questions</span><strong class="text-white">80 Objective MCQs</strong></div>
+          <div class="flex justify-between"><span>Marking Scheme</span><strong class="text-white">+1 Mark • No Negative</strong></div>
+          <div class="flex justify-between"><span>Result</span><strong class="text-emerald-300">Instant Auto-Graded Report</strong></div>
         </div>
       </aside>
 
-      <!-- RIGHT FORM & RULES PANEL -->
-      <section class="lg:col-span-7 bg-white p-6 sm:p-8 flex flex-col justify-center space-y-5">
-        <!-- Strict Single-Attempt Alert -->
-        <div class="flex items-start gap-3.5 rounded-2xl bg-rose-50 border border-rose-200/80 p-4">
-          <div class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+      <section class="lg:col-span-7 p-5 sm:p-8 flex flex-col justify-center space-y-4">
+        <div class="flex items-start gap-3 rounded-xl bg-rose-50 border border-rose-200 p-3.5">
+          <div class="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
           </div>
-          <div class="space-y-0.5">
-            <h2 class="text-xs sm:text-sm font-extrabold text-rose-800 uppercase tracking-wide">
-              Strict Rule — केवल एक (1) बार परीक्षा दे सकते हैं!
-            </h2>
-            <p class="text-xs text-rose-700 leading-relaxed">
-              एक बार <strong>Submit</strong> करने या <strong>80 मिनट</strong> समाप्त होने के बाद पेपर ऑटो-लॉक हो जाएगा। दोबारा प्रयास (Re-attempt) संभव नहीं होगा।
+          <div>
+            <div class="text-xs font-extrabold text-rose-800 uppercase">STRICT RULE: केवल एक (1) बार दे सकते हैं!</div>
+            <p class="text-[11px] sm:text-xs text-rose-700 leading-snug mt-0.5">
+              Submit होने या <strong>80 मिनट</strong> खत्म होने के बाद पेपर ऑटो-लॉक हो जाएगा। दोबारा Re-attempt संभव नहीं है।
             </p>
           </div>
         </div>
 
-        <!-- Compact Numbered Rules -->
-        <div class="space-y-2.5">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">महत्वपूर्ण निर्देश (Instructions)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700">
-            <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span>
-              <span><strong>80 Min Fixed Timer:</strong> समय खत्म होते ही टेस्ट Auto-Submit हो जाएगा।</span>
-            </div>
-            <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span>
-              <span><strong>Section A (40 Max):</strong> 80 में से किन्हीं 40 MCQs का उत्तर देना है।</span>
-            </div>
-            <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span>
-              <span><strong>Tab-Switch Guard:</strong> बाहर जाने या tab बदलने की गिनती Report Card पर दिखेगी।</span>
-            </div>
-            <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">4</span>
-              <span><strong>Direct Report Card:</strong> Submit के बाद WhatsApp, PNG या PDF से Sir को भेजें।</span>
-            </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] sm:text-xs text-slate-700">
+          <div class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-[10px] flex items-center justify-center shrink-0">1</span>
+            <span><strong>80 Min Fixed</strong> • Auto-submit on end</span>
+          </div>
+          <div class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-[10px] flex items-center justify-center shrink-0">2</span>
+            <span><strong>All 80 MCQs</strong> • 1 Mark each (80M)</span>
+          </div>
+          <div class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-[10px] flex items-center justify-center shrink-0">3</span>
+            <span><strong>Anti-Cheat</strong> • Tab switches logged</span>
+          </div>
+          <div class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-[10px] flex items-center justify-center shrink-0">4</span>
+            <span><strong>Direct Result</strong> • Send to Sir on WhatsApp</span>
           </div>
         </div>
 
-        <!-- Language Segmented Control -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <span class="text-xs font-bold text-slate-600">Question Language</span>
-          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80" id="reg-lang-group">
-            <button type="button" data-lang="both" class="reg-lang-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-700 shadow-sm transition">हिन्दी + Eng</button>
-            <button type="button" data-lang="hi" class="reg-lang-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">हिन्दी</button>
-            <button type="button" data-lang="en" class="reg-lang-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">English</button>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-600">Language</span>
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200" id="reg-lang-group">
+            <button type="button" data-lang="both" class="reg-lang-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-700 shadow-sm">हिन्दी + Eng</button>
+            <button type="button" data-lang="hi" class="reg-lang-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600">हिन्दी</button>
+            <button type="button" data-lang="en" class="reg-lang-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600">English</button>
           </div>
         </div>
 
-        <!-- Registration Form -->
-        <form id="register-form" class="space-y-3.5">
+        <form id="register-form" class="space-y-3">
           <div>
-            <label for="stu-name" class="block text-xs font-bold text-slate-700 mb-1.5">विद्यार्थी का पूरा नाम (Full Name) <span class="text-rose-500">*</span></label>
-            <input id="stu-name" type="text" required placeholder="जैसे: राहुल कुमार" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none text-sm font-semibold text-slate-900 placeholder:text-slate-400 transition" />
+            <label for="stu-name" class="block text-xs font-bold text-slate-700 mb-1">विद्यार्थी का पूरा नाम (Full Name) <span class="text-rose-500">*</span></label>
+            <input id="stu-name" type="text" required placeholder="जैसे: राहुल कुमार" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white focus:border-indigo-600 outline-none text-sm font-semibold" />
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="stu-roll" class="block text-xs font-bold text-slate-700 mb-1.5">रोल नंबर / बैच (Optional)</label>
-              <input id="stu-roll" type="text" placeholder="Roll 12 • Dahaad 2027" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none text-sm text-slate-900 placeholder:text-slate-400 transition" />
+              <label for="stu-roll" class="block text-xs font-bold text-slate-700 mb-1">Roll / Batch</label>
+              <input id="stu-roll" type="text" placeholder="Optional" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-indigo-600 outline-none text-sm" />
             </div>
             <div>
-              <label for="stu-phone" class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp नंबर (Optional)</label>
-              <input id="stu-phone" type="tel" maxlength="12" placeholder="10 digit mobile" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none text-sm text-slate-900 placeholder:text-slate-400 transition" />
+              <label for="stu-phone" class="block text-xs font-bold text-slate-700 mb-1">Mobile No.</label>
+              <input id="stu-phone" type="tel" maxlength="12" placeholder="Optional" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-indigo-600 outline-none text-sm" />
             </div>
           </div>
 
-          <label class="flex items-start gap-3 cursor-pointer rounded-xl bg-amber-50/70 border border-amber-200/80 p-3.5 hover:bg-amber-50 transition">
-            <input id="agree-rules" type="checkbox" required class="mt-0.5 w-4 h-4 accent-indigo-700 rounded shrink-0 cursor-pointer" />
-            <span class="text-xs text-amber-950 leading-snug font-medium">
-              मैं सहमत हूँ कि यह टेस्ट मैं केवल <strong>एक बार</strong> दे सकता/सकती हूँ और 80 मिनट समाप्त होने पर यह स्वतः सबमिट हो जाएगा।
+          <label class="flex items-start gap-2.5 cursor-pointer rounded-xl bg-amber-50 border border-amber-200 p-3">
+            <input id="agree-rules" type="checkbox" required class="mt-0.5 w-4 h-4 accent-indigo-700 shrink-0" />
+            <span class="text-[11px] sm:text-xs text-amber-950 leading-snug font-medium">
+              मैंने सभी निर्देश पढ़ लिए हैं। मुझे पता है कि मैं यह टेस्ट केवल <strong>एक बार</strong> दे सकता/सकती हूँ।
             </span>
           </label>
 
-          <button type="submit" id="btn-start-exam" class="w-full py-3.5 px-6 rounded-xl bg-indigo-700 hover:bg-indigo-600 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-700/25 transition flex items-center justify-center gap-2">
-            <span>परीक्षा शुरू करें (Start 80-Min Test)</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <button type="submit" id="btn-start-exam" class="w-full py-3.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-indigo-700/20 transition">
+            परीक्षा शुरू करें (Start 80-Min Test) →
           </button>
         </form>
       </section>
     </div>
   </div>
 
-  <!-- =========================================================
-       VIEW 2: LIVE CBT EXAM INTERFACE (CRISP LIGHT THEME)
-       ========================================================= -->
-  <div id="view-exam" class="hidden flex-1 flex flex-col exam-no-select">
-    <!-- Glassmorphic Sticky Topbar -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <!-- Brand + Student -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-indigo-900 text-amber-300 font-extrabold text-xs flex items-center justify-center shrink-0">TKY</div>
+  <!-- VIEW 2: PW / ALLEN STYLE LIVE OBJECTIVE EXAM -->
+  <div id="view-exam" class="hidden flex-1 flex flex-col exam-no-select bg-white lg:bg-[#f5f7fb]">
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <button type="button" id="btn-toggle-palette" aria-label="Open Question Grid" class="lg:hidden w-9 h-9 rounded-lg border border-slate-200 bg-slate-50 active:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <div class="hidden sm:flex w-8 h-8 rounded-lg bg-indigo-900 text-amber-300 font-extrabold text-xs items-center justify-center shrink-0">TKY</div>
           <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate" id="exam-student-label">Student</div>
-            <div class="text-[11px] font-medium text-slate-500 truncate">
-              SST 2026 Set A • <span id="exam-mcq-count-top" class="font-bold text-indigo-700">0/40</span> MCQs
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate leading-tight" id="exam-student-label">Student</div>
+            <div class="text-[11px] font-semibold text-slate-500 leading-tight">
+              <span class="text-indigo-700 font-bold" id="exam-mcq-count-top">0/80</span> Answered
             </div>
           </div>
         </div>
 
-        <!-- Timer Pill -->
-        <div id="timer-box" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-slate-900 text-amber-300 border border-slate-800 shadow-sm shrink-0 transition-colors">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <span id="timer-display" class="font-mono-num font-extrabold text-sm sm:text-base tracking-wide">80:00</span>
+        <div id="timer-box" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 text-amber-300 border border-slate-800 shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span id="timer-display" class="font-mono-num font-extrabold text-xs sm:text-sm tracking-wide">80:00</span>
         </div>
 
-        <!-- Right Controls -->
         <div class="flex items-center gap-2 shrink-0">
-          <select id="exam-lang-select" class="hidden md:block bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs font-bold border border-slate-200 rounded-xl px-2.5 py-2 outline-none cursor-pointer transition">
+          <select id="exam-lang-select" class="hidden md:block bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 rounded-lg px-2 py-1.5 outline-none">
             <option value="both">हिन्दी + Eng</option>
             <option value="hi">केवल हिन्दी</option>
             <option value="en">English Only</option>
           </select>
-          <button type="button" id="btn-submit-top" class="px-3.5 sm:px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-sm shadow-emerald-600/20 transition">
+          <button type="button" id="btn-submit-top" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow-sm shrink-0">
             Submit
           </button>
         </div>
       </div>
 
-      <!-- Hairline Time Progress Bar -->
-      <div class="w-full h-1 bg-slate-100">
+      <div class="w-full h-[3px] bg-slate-100">
         <div id="timer-progress-bar" class="h-full bg-indigo-600 transition-all duration-1000" style="width: 100%;"></div>
-      </div>
-
-      <!-- Sub-nav Section Tabs -->
-      <div class="bg-slate-50/90 border-t border-slate-200/70">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-12 flex items-center justify-between gap-2 overflow-x-auto">
-          <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-200/70">
-            <button type="button" id="tab-sec-a" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-indigo-800 shadow-sm whitespace-nowrap transition">
-              Section A • Objective (40/80)
-            </button>
-            <button type="button" id="tab-sec-b" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 whitespace-nowrap transition">
-              Section B • Subjective (40M)
-            </button>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span id="tab-switch-badge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" id="tab-switch-dot"></span>
-              Switches: <span id="tab-switch-num">0</span>
-            </span>
-            <button type="button" id="btn-toggle-palette" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-700 text-white text-xs font-bold shadow-sm">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-              Palette
-            </button>
-          </div>
-        </div>
       </div>
     </header>
 
-    <!-- Main Workspace -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
-      <!-- SECTION A -->
-      <div id="panel-sec-a" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Question Card -->
-        <div class="lg:col-span-8 surface-card rounded-3xl overflow-hidden flex flex-col">
-          <!-- Meta Strip -->
-          <div class="px-5 sm:px-7 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/50">
+    <main class="flex-1 max-w-7xl w-full mx-auto lg:px-6 lg:py-6 exam-scroll-pad">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- QUESTION AREA -->
+        <div class="lg:col-span-8 bg-white lg:rounded-2xl lg:border lg:border-slate-200 lg:shadow-sm overflow-hidden">
+          <div class="px-4 sm:px-6 py-3 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/70">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono-num text-sm sm:text-base font-extrabold text-slate-900" id="q-number-badge">Q.1 / 80</span>
+              <span class="text-slate-300">|</span>
+              <span class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-md truncate" id="q-subject-badge">Political Science</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold">
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200/80">+1</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200/80">0</span>
+              </span>
+              <button type="button" id="btn-mark-review" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-600 text-[11px] font-bold hover:border-violet-300 transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" id="mark-review-icon"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                <span id="mark-review-text">Mark</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+            <div class="space-y-1.5">
+              <p class="text-hi text-[17px] sm:text-xl font-bold text-slate-900 leading-snug" id="q-text-hi"></p>
+              <p class="text-en text-[13px] sm:text-[15px] font-medium text-slate-500 leading-snug" id="q-text-en"></p>
+            </div>
+            <div id="options-container" class="space-y-2.5"></div>
+          </div>
+
+          <div class="hidden lg:flex px-6 py-4 border-t border-slate-100 bg-slate-50/60 items-center justify-between gap-3">
+            <button type="button" id="btn-clear-q-desk" class="px-4 py-2.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition">Clear Response</button>
             <div class="flex items-center gap-2.5">
-              <span class="font-mono-num px-3 py-1 rounded-full bg-indigo-700 text-white text-xs font-bold" id="q-number-badge">Q. 1 / 80</span>
-              <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-bold" id="q-subject-badge">Political Science</span>
-            </div>
-            <div class="flex items-center gap-2 text-[11px] font-bold">
-              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">+1 Mark</span>
-              <span class="text-slate-400">No Negative</span>
-            </div>
-          </div>
-
-          <!-- 40 Limit Notice -->
-          <div id="limit-40-banner" class="hidden bg-amber-50 border-b border-amber-200 px-5 sm:px-7 py-2.5 text-xs font-bold text-amber-900 flex items-center gap-2">
-            <svg class="w-4 h-4 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-            <span>अधिकतम 40 प्रश्न चयनित हो चुके हैं। नया प्रश्न चुनने से पहले किसी एक को Clear करें।</span>
-          </div>
-
-          <!-- Question & Options Body -->
-          <div class="p-5 sm:p-8 space-y-6">
-            <div class="space-y-2">
-              <p class="text-hi text-lg sm:text-[21px] font-bold text-slate-900 leading-relaxed" id="q-text-hi"></p>
-              <p class="text-en text-sm sm:text-base font-medium text-slate-500 leading-relaxed" id="q-text-en"></p>
-            </div>
-            <div id="options-container" class="space-y-3"></div>
-          </div>
-
-          <!-- Card Footer Navigation -->
-          <div class="px-5 sm:px-7 py-4 border-t border-slate-100 bg-slate-50/60 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-              <button type="button" id="btn-clear-q" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 text-slate-600 bg-white hover:bg-slate-100 hover:text-slate-900 transition">
-                Clear
-              </button>
-              <button type="button" id="btn-mark-review" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-violet-200 text-violet-700 bg-violet-50 hover:bg-violet-100 transition">
-                Mark Review
-              </button>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" id="btn-prev-q" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-700 bg-white hover:bg-slate-100 transition">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-                Prev
-              </button>
-              <button type="button" id="btn-next-q" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 hover:bg-indigo-600 text-white shadow-sm shadow-indigo-700/20 transition">
-                <span>Next</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </button>
+              <button type="button" id="btn-prev-q-desk" class="px-5 py-2.5 rounded-xl text-sm font-bold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition">← Prev</button>
+              <button type="button" id="btn-next-q-desk" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-indigo-700 hover:bg-indigo-600 text-white shadow-sm transition">Save &amp; Next →</button>
             </div>
           </div>
         </div>
 
-        <!-- Question Palette Sidebar -->
-        <aside id="palette-sidebar" class="hidden lg:block lg:col-span-4 surface-card rounded-3xl p-5 sticky top-36 space-y-4">
+        <!-- DESKTOP PALETTE -->
+        <aside class="hidden lg:block lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sticky top-20 space-y-4">
           <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-900">Question Palette</h3>
-              <p class="text-[11px] text-slate-500">Tap any number to jump</p>
-            </div>
-            <span class="font-mono-num text-xs font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full" id="palette-count">0 / 40</span>
+            <h3 class="text-sm font-extrabold text-slate-900">Question Palette</h3>
+            <span class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-100" id="palette-count">0 / 80</span>
           </div>
-
-          <!-- Attempt Progress -->
           <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div id="mcq-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            <div id="mcq-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
           </div>
-
-          <!-- Legend -->
-          <div class="grid grid-cols-3 gap-2 text-[10px] font-bold text-slate-600">
-            <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Done (<span id="pal-stat-done">0</span>)</div>
-            <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span> Review (<span id="pal-stat-rev">0</span>)</div>
-            <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span> Left (<span id="pal-stat-left">80</span>)</div>
+          <div class="grid grid-cols-3 gap-2 text-[11px] font-bold">
+            <div class="flex items-center gap-1.5 text-emerald-700"><span class="w-3 h-3 rounded bg-emerald-500"></span> Done: <span id="pal-stat-done">0</span></div>
+            <div class="flex items-center gap-1.5 text-violet-700"><span class="w-3 h-3 rounded bg-violet-600"></span> Mark: <span id="pal-stat-rev">0</span></div>
+            <div class="flex items-center gap-1.5 text-slate-500"><span class="w-3 h-3 rounded bg-slate-200"></span> Left: <span id="pal-stat-left">80</span></div>
           </div>
-
-          <!-- Roomy 6-Column Grid -->
-          <div id="palette-grid" class="grid grid-cols-6 gap-2 max-h-[340px] overflow-y-auto pr-1 pt-0.5"></div>
-
-          <button type="button" id="btn-submit-sidebar" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-sm shadow-emerald-600/20 transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
-            Final Submit Test
-          </button>
+          <div id="palette-grid" class="grid grid-cols-6 gap-2 max-h-[360px] overflow-y-auto pr-1 pt-0.5"></div>
+          <button type="button" id="btn-submit-sidebar" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-extrabold shadow-sm transition">Submit Test</button>
         </aside>
       </div>
-
-      <!-- SECTION B: SUBJECTIVE -->
-      <div id="panel-sec-b" class="hidden space-y-5 max-w-4xl mx-auto">
-        <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-l-4 border-l-indigo-600">
-          <div class="space-y-0.5">
-            <h2 class="text-sm font-extrabold text-slate-900">खण्ड-ब • Subjective Questions (40 Marks)</h2>
-            <p class="text-xs text-slate-600">प्रत्येक विषय के निर्देशानुसार उत्तर बॉक्स में लिखें — शिक्षक इन्हें अलग से जाँचेंगे।</p>
-          </div>
-          <span class="font-mono-num px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 font-bold text-xs whitespace-nowrap" id="subj-total-count">Written: 0</span>
-        </div>
-        <div id="subjective-container" class="space-y-5"></div>
-        <div class="text-center pt-2 pb-6">
-          <button type="button" id="btn-submit-subj" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
-            Finish &amp; Submit Complete Test
-          </button>
-        </div>
-      </div>
     </main>
+
+    <!-- FIXED MOBILE BOTTOM ACTION BAR (ALWAYS 1 STRAIGHT ROW) -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] px-3 py-2.5">
+      <div class="flex items-center gap-2 max-w-lg mx-auto">
+        <button type="button" id="btn-prev-q" class="h-11 px-3.5 rounded-xl border border-slate-300 bg-white active:bg-slate-100 text-slate-700 text-xs font-extrabold inline-flex items-center justify-center gap-1 shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+          Prev
+        </button>
+        <button type="button" id="btn-clear-q" class="h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 active:bg-slate-200 text-slate-600 text-xs font-bold shrink-0">
+          Clear
+        </button>
+        <button type="button" id="btn-next-q" class="h-11 flex-1 rounded-xl bg-indigo-700 active:bg-indigo-800 text-white text-sm font-extrabold inline-flex items-center justify-center gap-1.5 shadow-sm">
+          <span>Next</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </nav>
   </div>
 
-  <!-- =========================================================
-       VIEW 3: OFFICIAL REPORT CARD (CERTIFICATE DESIGN)
-       ========================================================= -->
-  <div id="view-report" class="hidden flex-1 px-3 sm:px-6 py-6 sm:py-10">
-    <div class="max-w-4xl mx-auto space-y-5">
-
-      <!-- Locked Status Banner -->
-      <div class="no-print flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white border border-amber-200/90 shadow-sm px-4 py-3 text-xs sm:text-sm text-amber-950">
-        <span class="inline-flex items-center gap-2 font-semibold">
-          <svg class="w-4 h-4 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          टेस्ट सबमिट और लॉक हो चुका है — यह परीक्षा केवल एक बार दी जा सकती थी।
-        </span>
-        <span id="webhook-status-badge" class="hidden px-3 py-1 rounded-full text-xs font-bold"></span>
+  <!-- VIEW 3: OFFICIAL REPORT CARD -->
+  <div id="view-report" class="hidden flex-1 px-3 sm:px-6 py-5 sm:py-9 bg-[#f5f7fb]">
+    <div class="max-w-4xl mx-auto space-y-4">
+      <div class="no-print rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs text-amber-950 font-semibold">
+        Locked — यह परीक्षा केवल 1 बार दी जा सकती थी।
       </div>
 
-      <!-- PRINTABLE REPORT CARD -->
-      <article id="report-card-sheet" class="surface-card rounded-[28px] overflow-hidden">
-        <!-- Gold Accent Top Bar -->
+      <article id="report-card-sheet" class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
         <div class="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-amber-400 to-emerald-500"></div>
-
-        <!-- Dark Refined Header -->
-        <div class="hero-mesh text-white px-6 sm:px-8 py-6 sm:py-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 font-extrabold text-sm flex items-center justify-center shadow-lg shrink-0">TKY</div>
+        <div class="hero-mesh text-white px-5 sm:px-8 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center justify-center shrink-0">TKY</div>
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-widest text-amber-300">Official Exam Report Card</div>
-              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">TKY Pathshala — Dahaad Batch 2027</h1>
-              <p class="text-xs text-slate-300 mt-0.5">BSEB Class 10th Social Science • 2026 Annual • Set A (Code 111)</p>
+              <div class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Official Report Card</div>
+              <h1 class="text-lg sm:text-2xl font-extrabold">TKY Pathshala — Dahaad Batch 2027</h1>
+              <p class="text-[11px] sm:text-xs text-slate-300">BSEB Class 10 Social Science • 80 MCQs (Set A, Code 111)</p>
             </div>
           </div>
-          <div class="bg-white/10 border border-white/15 rounded-2xl px-4 py-2.5 backdrop-blur-sm text-left sm:text-right shrink-0">
-            <div class="text-[10px] uppercase tracking-wider text-indigo-200 font-semibold">Verification ID</div>
-            <div class="font-mono-num font-extrabold text-amber-300 text-sm mt-0.5" id="rc-verify-id">TKY-SST26-0000</div>
+          <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2 text-left sm:text-right shrink-0">
+            <div class="text-[10px] text-indigo-200 font-semibold uppercase">Verify ID</div>
+            <div class="font-mono-num font-extrabold text-amber-300 text-xs sm:text-sm" id="rc-verify-id">TKY-SST26-0000</div>
           </div>
         </div>
 
-        <div class="p-6 sm:p-8 space-y-7">
-          <!-- Student Info Strip -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-2xl bg-slate-50 border border-slate-200/80 p-4 text-xs sm:text-sm">
-            <div>
-              <div class="text-[11px] text-slate-500 font-semibold uppercase tracking-wide">Student Name</div>
-              <div class="font-extrabold text-slate-900 mt-1 truncate" id="rc-name">-</div>
+        <div class="p-5 sm:p-8 space-y-6">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs">
+            <div><div class="text-slate-500 font-semibold">Name</div><div class="font-extrabold text-slate-900 mt-0.5 truncate" id="rc-name">-</div></div>
+            <div><div class="text-slate-500 font-semibold">Roll / Batch</div><div class="font-bold text-slate-800 mt-0.5 truncate" id="rc-roll">-</div></div>
+            <div><div class="text-slate-500 font-semibold">Time Taken</div><div class="font-mono-num font-bold text-slate-800 mt-0.5" id="rc-time">-</div></div>
+            <div><div class="text-slate-500 font-semibold">Tab Switches</div><div class="font-bold mt-0.5" id="rc-integrity">0 (Clean)</div></div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="rounded-xl bg-indigo-700 text-white p-4 text-center">
+              <div class="text-[10px] uppercase tracking-wider text-indigo-200 font-bold">Total Score</div>
+              <div class="font-mono-num text-xl sm:text-3xl font-extrabold mt-1" id="rc-score">0 / 80</div>
+              <div class="text-[10px] text-amber-300 font-semibold mt-0.5">Auto-Graded</div>
             </div>
-            <div>
-              <div class="text-[11px] text-slate-500 font-semibold uppercase tracking-wide">Roll / Batch</div>
-              <div class="font-bold text-slate-800 mt-1 truncate" id="rc-roll">-</div>
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-center">
+              <div class="text-[10px] uppercase tracking-wider text-emerald-700 font-bold">Percentage</div>
+              <div class="font-mono-num text-xl sm:text-3xl font-extrabold text-emerald-800 mt-1" id="rc-percent">0%</div>
+              <div class="text-[10px] text-emerald-700 font-semibold mt-0.5" id="rc-status">Status</div>
             </div>
-            <div>
-              <div class="text-[11px] text-slate-500 font-semibold uppercase tracking-wide">Time Taken</div>
-              <div class="font-mono-num font-bold text-slate-800 mt-1" id="rc-time">-</div>
-            </div>
-            <div>
-              <div class="text-[11px] text-slate-500 font-semibold uppercase tracking-wide">Tab Switches</div>
-              <div class="font-bold mt-1" id="rc-integrity">0 (Clean)</div>
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-center">
+              <div class="text-[10px] uppercase tracking-wider text-amber-800 font-bold">Grade</div>
+              <div class="font-mono-num text-xl sm:text-3xl font-extrabold text-amber-700 mt-1" id="rc-grade">-</div>
+              <div class="text-[10px] text-amber-800 font-semibold mt-0.5 truncate" id="rc-remark">-</div>
             </div>
           </div>
 
-          <!-- KPI Cards -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <div class="rounded-2xl bg-indigo-700 text-white p-4 sm:p-5 text-center shadow-md shadow-indigo-700/15">
-              <div class="text-[10px] uppercase tracking-widest text-indigo-200 font-bold">Objective Score</div>
-              <div class="font-mono-num text-2xl sm:text-3xl font-extrabold mt-1.5" id="rc-score">0 / 40</div>
-              <div class="text-[11px] text-amber-300 font-semibold mt-1">Auto-Graded</div>
-            </div>
-            <div class="rounded-2xl bg-emerald-50 border border-emerald-200/80 p-4 sm:p-5 text-center">
-              <div class="text-[10px] uppercase tracking-widest text-emerald-700 font-bold">Accuracy</div>
-              <div class="font-mono-num text-2xl sm:text-3xl font-extrabold text-emerald-800 mt-1.5" id="rc-percent">0%</div>
-              <div class="text-[11px] text-emerald-700 font-semibold mt-1" id="rc-status">Status</div>
-            </div>
-            <div class="rounded-2xl bg-amber-50 border border-amber-200/80 p-4 sm:p-5 text-center">
-              <div class="text-[10px] uppercase tracking-widest text-amber-800 font-bold">Grade</div>
-              <div class="font-mono-num text-2xl sm:text-3xl font-extrabold text-amber-700 mt-1.5" id="rc-grade">-</div>
-              <div class="text-[11px] text-amber-800 font-semibold mt-1 truncate" id="rc-remark">Keep Going</div>
-            </div>
-            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 sm:p-5 text-center">
-              <div class="text-[10px] uppercase tracking-widest text-slate-600 font-bold">Subjective</div>
-              <div class="font-mono-num text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5" id="rc-subj-written">0</div>
-              <div class="text-[11px] text-slate-500 font-semibold mt-1">Teacher Review</div>
-            </div>
-          </div>
-
-          <!-- Chart + Subject Bars -->
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pt-1">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             <div class="md:col-span-5 flex flex-col items-center">
-              <div class="relative h-52 w-full max-w-[220px]">
+              <div class="relative h-48 w-full max-w-[200px]">
                 <canvas id="rc-chart"></canvas>
                 <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span class="font-mono-num text-2xl font-extrabold text-slate-900" id="rc-donut-center">0/40</span>
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Score</span>
+                  <span class="font-mono-num text-xl font-extrabold text-slate-900" id="rc-donut-center">0/80</span>
+                  <span class="text-[10px] font-bold uppercase text-slate-400">Score</span>
                 </div>
               </div>
-              <div class="flex flex-wrap justify-center gap-3.5 mt-4 text-xs font-bold">
-                <span class="inline-flex items-center gap-1.5 text-emerald-700"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span id="rc-count-correct">Correct: 0</span></span>
-                <span class="inline-flex items-center gap-1.5 text-rose-600"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span><span id="rc-count-wrong">Wrong: 0</span></span>
-                <span class="inline-flex items-center gap-1.5 text-slate-500"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span><span id="rc-count-skip">Left: 0</span></span>
+              <div class="flex flex-wrap justify-center gap-3 mt-3 text-xs font-bold">
+                <span class="text-emerald-700" id="rc-count-correct">Correct: 0</span>
+                <span class="text-rose-600" id="rc-count-wrong">Wrong: 0</span>
+                <span class="text-slate-500" id="rc-count-skip">Left: 0</span>
               </div>
             </div>
-
-            <div class="md:col-span-7 space-y-3.5">
-              <h3 class="text-sm font-extrabold text-slate-900">विषयवार प्रदर्शन (Subject-wise Breakdown)</h3>
-              <div id="rc-subject-bars" class="space-y-3"></div>
+            <div class="md:col-span-7 space-y-3">
+              <h3 class="text-sm font-extrabold text-slate-900">Subject-wise Accuracy</h3>
+              <div id="rc-subject-bars" class="space-y-2.5"></div>
             </div>
           </div>
 
-          <!-- Footer Verification Line -->
-          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
             <span id="rc-timestamp">Submitted: -</span>
-            <span class="font-bold text-indigo-800">Verified • TKY Pathshala Online Exam Portal</span>
+            <span class="font-bold text-indigo-800">Verified • TKY Pathshala</span>
           </div>
         </div>
       </article>
 
-      <!-- ACTION BAR -->
-      <div class="no-print surface-card rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">यह Report Card सीधे शिक्षक (Sir) को भेजें</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-          <button type="button" id="btn-send-whatsapp" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            WhatsApp Sir
-          </button>
-          <button type="button" id="btn-download-png" class="py-3 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Save PNG Image
-          </button>
-          <button type="button" id="btn-print-pdf" class="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            Print / PDF
-          </button>
-          <button type="button" id="btn-copy-report" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            Copy Summary
-          </button>
+      <div class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+        <div class="text-xs font-extrabold text-slate-600 uppercase">Send Report Card to Sir</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" id="btn-send-whatsapp" class="py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">WhatsApp Sir</button>
+          <button type="button" id="btn-download-png" class="py-3 px-3 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-extrabold">Save PNG</button>
+          <button type="button" id="btn-print-pdf" class="py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">Print / PDF</button>
+          <button type="button" id="btn-copy-report" class="py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-extrabold">Copy Text</button>
         </div>
       </div>
 
-      <!-- ANSWER KEY REVIEW ACCORDION -->
-      <div class="no-print surface-card rounded-2xl overflow-hidden">
-        <div class="px-5 py-4 bg-slate-50/70 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-extrabold text-slate-900">उत्तर पुस्तिका समीक्षा (Answer Key &amp; Review)</h3>
-          <button type="button" id="btn-toggle-review" class="text-xs font-bold text-indigo-700 hover:text-indigo-900">Show Details ▼</button>
+      <div class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-slate-900">Answer Key &amp; Review (80 MCQs)</h3>
+          <button type="button" id="btn-toggle-review" class="text-xs font-bold text-indigo-700">Show Details ▼</button>
         </div>
-        <div id="rc-review-body" class="hidden p-4 sm:p-6 space-y-4">
+        <div id="rc-review-body" class="hidden p-4 space-y-3">
           <div class="flex flex-wrap gap-2" id="review-filter-group">
-            <button type="button" data-filter="all" class="rev-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-700 text-white">All Attempted</button>
-            <button type="button" data-filter="correct" class="rev-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700">Correct Only</button>
-            <button type="button" data-filter="wrong" class="rev-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-rose-50 hover:text-rose-700">Wrong Only</button>
+            <button type="button" data-filter="all" class="rev-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-700 text-white">All</button>
+            <button type="button" data-filter="correct" class="rev-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Correct</button>
+            <button type="button" data-filter="wrong" class="rev-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Wrong</button>
           </div>
-          <div id="rc-mcq-review-list" class="space-y-2.5 max-h-[480px] overflow-y-auto pr-1"></div>
-          <div id="rc-subj-review-wrap" class="hidden pt-4 border-t border-slate-200 space-y-2.5">
-            <h4 class="text-sm font-extrabold text-indigo-900">आपकी लिखित उत्तर (Subjective Responses)</h4>
-            <div id="rc-subj-review-list" class="space-y-2"></div>
-          </div>
+          <div id="rc-mcq-review-list" class="space-y-2 max-h-[460px] overflow-y-auto pr-1"></div>
         </div>
-      </div>
-
-      <div class="no-print flex justify-end">
-        <button type="button" id="btn-open-teacher-report" class="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-indigo-700 font-semibold transition">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          Teacher Panel (Settings / Reset)
-        </button>
       </div>
     </div>
   </div>
 
-  <!-- =========================================================
-       MODAL: SUBMIT CONFIRMATION
-       ========================================================= -->
+  <!-- MODAL: SUBMIT CONFIRM -->
   <div id="modal-submit" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 p-6 space-y-5">
-      <div class="flex items-start gap-3.5">
-        <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
-        </div>
-        <div>
-          <h3 class="text-base font-extrabold text-slate-900">टेस्ट सबमिट करें?</h3>
-          <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">सबमिट करने के बाद यह लॉक हो जाएगा और आप दोबारा प्रयास नहीं कर पाएँगे।</p>
-        </div>
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 p-5 space-y-4">
+      <div>
+        <h3 class="text-base font-extrabold text-slate-900">टेस्ट सबमिट करें?</h3>
+        <p class="text-xs text-slate-500 mt-0.5">सबमिट के बाद आप दोबारा प्रयास नहीं कर पाएँगे।</p>
       </div>
-      <div class="grid grid-cols-2 gap-2.5 bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-xs">
-        <div><span class="text-slate-500">Objective:</span> <strong class="font-mono-num text-indigo-800 ml-1" id="mod-mcq-done">0 / 40</strong></div>
-        <div><span class="text-slate-500">Subjective:</span> <strong class="font-mono-num text-slate-900 ml-1" id="mod-subj-done">0</strong></div>
-        <div><span class="text-slate-500">Time Left:</span> <strong class="font-mono-num text-slate-900 ml-1" id="mod-time-left">80:00</strong></div>
-        <div><span class="text-slate-500">Switches:</span> <strong class="font-mono-num text-slate-900 ml-1" id="mod-tab-sw">0</strong></div>
+      <div class="grid grid-cols-3 gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-center">
+        <div><div class="text-slate-500 text-[10px]">Done</div><strong class="font-mono-num text-indigo-700" id="mod-mcq-done">0/80</strong></div>
+        <div><div class="text-slate-500 text-[10px]">Time Left</div><strong class="font-mono-num" id="mod-time-left">80:00</strong></div>
+        <div><div class="text-slate-500 text-[10px]">Switches</div><strong class="font-mono-num" id="mod-tab-sw">0</strong></div>
       </div>
-      <div class="flex gap-2.5">
-        <button type="button" id="btn-cancel-submit" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-100 transition">Cancel</button>
-        <button type="button" id="btn-confirm-submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-sm transition">Submit &amp; Lock</button>
+      <div class="flex gap-2">
+        <button type="button" id="btn-cancel-submit" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-bold">Cancel</button>
+        <button type="button" id="btn-confirm-submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Submit &amp; Lock</button>
       </div>
     </div>
   </div>
 
-  <!-- =========================================================
-       MODAL: MOBILE PALETTE DRAWER
-       ========================================================= -->
-  <div id="modal-palette" class="hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 lg:hidden no-print">
-    <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+  <!-- MODAL: MOBILE PALETTE BOTTOM SHEET -->
+  <div id="modal-palette" class="hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm flex items-end justify-center lg:hidden no-print">
+    <div class="bg-white rounded-t-3xl w-full max-w-lg p-5 space-y-4 shadow-2xl">
+      <div class="w-10 h-1 rounded-full bg-slate-300 mx-auto -mt-1"></div>
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-extrabold text-slate-900">Question Palette (1–80)</h3>
-        <button type="button" id="btn-close-palette" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600 transition">✕</button>
-      </div>
-      <div id="palette-grid-mobile" class="grid grid-cols-6 gap-2 max-h-72 overflow-y-auto pr-1"></div>
-      <button type="button" id="btn-submit-mobile-drawer" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold shadow-sm">
-        Final Submit Test
-      </button>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL: TEACHER PANEL (PIN: TKY2027)
-       ========================================================= -->
-  <div id="modal-teacher" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2 text-sm font-extrabold">
-          <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          Teacher Control Panel
-        </div>
-        <button type="button" id="btn-close-teacher" class="text-slate-400 hover:text-white font-bold transition">✕</button>
-      </div>
-
-      <div id="teacher-pin-gate" class="p-6 space-y-4">
-        <p class="text-xs text-slate-600 leading-relaxed">
-          शिक्षक पैनल खोलने के लिए PIN डालें (Default PIN: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono-num font-bold text-slate-900">TKY2027</code>):
-        </p>
-        <input id="teacher-pin-input" type="password" placeholder="Enter Teacher PIN" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 text-sm outline-none transition" />
-        <button type="button" id="btn-unlock-teacher" class="w-full py-3 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-sm font-bold shadow-sm transition">Unlock Panel</button>
-      </div>
-
-      <div id="teacher-panel-body" class="hidden p-6 space-y-4 overflow-y-auto text-xs sm:text-sm">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">Teacher WhatsApp Number (with 91)</label>
-          <input id="set-wa-number" type="text" placeholder="e.g. 919876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none text-sm" />
-          <p class="text-[11px] text-slate-500 mt-1">छात्रों का "WhatsApp Sir" बटन सीधे इसी नंबर पर खुलेगा।</p>
+          <h3 class="text-sm font-extrabold text-slate-900">All Questions (1–80)</h3>
+          <p class="text-[11px] text-slate-500">Tap a number to jump directly</p>
         </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">Optional Google Sheet / Webhook URL</label>
-          <input id="set-webhook-url" type="url" placeholder="https://script.google.com/macros/s/XXXX/exec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none text-sm" />
-          <p class="text-[11px] text-slate-500 mt-1">हर छात्र का Result सीधे अपनी Google Sheet में auto-save करने के लिए Web App URL डालें।</p>
-        </div>
-
-        <button type="button" id="btn-save-teacher-settings" class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-bold shadow-sm transition">
-          Save Settings
-        </button>
-
-        <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-          <button type="button" id="btn-copy-gas-code" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-800 transition">
-            Copy Google Sheet Script
-          </button>
-          <button type="button" id="btn-reset-device-lock" class="flex-1 py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-bold text-rose-700 transition">
-            Reset Device Lock
-          </button>
-        </div>
+        <button type="button" id="btn-close-palette" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold">✕</button>
       </div>
+      <div class="flex items-center gap-4 text-[11px] font-bold">
+        <span class="inline-flex items-center gap-1.5 text-emerald-700"><span class="w-3 h-3 rounded bg-emerald-500"></span> Done (<span id="mpal-done">0</span>)</span>
+        <span class="inline-flex items-center gap-1.5 text-violet-700"><span class="w-3 h-3 rounded bg-violet-600"></span> Marked (<span id="mpal-rev">0</span>)</span>
+        <span class="inline-flex items-center gap-1.5 text-slate-500"><span class="w-3 h-3 rounded bg-slate-200"></span> Left (<span id="mpal-left">80</span>)</span>
+      </div>
+      <div id="palette-grid-mobile" class="grid grid-cols-6 gap-2 max-h-[52vh] overflow-y-auto pr-1"></div>
+      <button type="button" id="btn-submit-mobile-drawer" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-sm font-extrabold">Submit Test</button>
     </div>
   </div>
 
 <script>
-const EXAM_ID = "TKY_BSEB_2026_SST_SETA_V1";
+const EXAM_ID = "TKY_BSEB_2026_SST_80OBJ_V2";
 const EXAM_DURATION_SECONDS = 80 * 60;
-const MAX_MCQ_ATTEMPTS = 40;
-const TEACHER_PIN = "TKY2027";
-
+const TOTAL_MCQS = 80;
+const TEACHER_WA_NUMBER = "919279413747";
 const STORAGE_KEYS = {
   ATTEMPT: EXAM_ID + "_ATTEMPT",
-  SUBMITTED: EXAM_ID + "_SUBMITTED",
-  SETTINGS: EXAM_ID + "_TEACHER_CFG"
+  SUBMITTED: EXAM_ID + "_SUBMITTED"
 };
 
 const MCQS = [
   { id: 1, sub: "Political Science", ans: "C",
-    hi: "भारत के संदर्भ में एक प्रतिनिधि लोकतंत्र कैसे कार्य करता है ?",
-    en: "How does a representative democracy function in the Indian context ?",
+    hi: "भारत के संदर्भ में एक प्रतिनिधि लोकतंत्र कैसे कार्य करता है?",
+    en: "How does a representative democracy function in the Indian context?",
     opts: [
       { k: "A", hi: "सभी नागरिक प्रत्यक्ष रूप से निर्णय लेते हैं", en: "All citizens take decisions directly" },
       { k: "B", hi: "सैन्य बल द्वारा सरकार चुनी जाती है", en: "The government is elected by military force" },
@@ -732,8 +453,8 @@ const MCQS = [
     ]
   },
   { id: 2, sub: "Political Science", ans: "A",
-    hi: "एक पंचायत क्षेत्र में रहने वाले सभी ग्रामवासियों की सभा क्या कहलाती है ?",
-    en: "What is the committee of all the villagers living in a Panchayat called ?",
+    hi: "एक पंचायत क्षेत्र में रहने वाले सभी ग्रामवासियों की सभा क्या कहलाती है?",
+    en: "What is the committee of all the villagers living in a Panchayat called?",
     opts: [
       { k: "A", hi: "ग्राम सभा", en: "Gram Sabha" },
       { k: "B", hi: "ग्राम पंचायत", en: "Gram Panchayat" },
@@ -742,8 +463,8 @@ const MCQS = [
     ]
   },
   { id: 3, sub: "Political Science", ans: "C",
-    hi: "पंचायत सचिव की नियुक्ति कौन करता है ?",
-    en: "Who appoints the Panchayat Secretary ?",
+    hi: "पंचायत सचिव की नियुक्ति कौन करता है?",
+    en: "Who appoints the Panchayat Secretary?",
     opts: [
       { k: "A", hi: "ग्राम सभा", en: "Gram Sabha" },
       { k: "B", hi: "ग्राम पंचायत का मुखिया", en: "Mukhiya of Gram Panchayat" },
@@ -752,8 +473,8 @@ const MCQS = [
     ]
   },
   { id: 4, sub: "Political Science", ans: "C",
-    hi: "निम्नलिखित में से क्या संघीय सरकार की विशेषता नहीं है ?",
-    en: "Which of the following is not a feature of a federal government ?",
+    hi: "निम्नलिखित में से क्या संघीय सरकार की विशेषता नहीं है?",
+    en: "Which of the following is not a feature of a federal government?",
     opts: [
       { k: "A", hi: "शक्तियों का विभाजन", en: "Division of powers" },
       { k: "B", hi: "संविधान की सर्वोच्चता", en: "Supremacy of the constitution" },
@@ -762,8 +483,8 @@ const MCQS = [
     ]
   },
   { id: 5, sub: "Political Science", ans: "C",
-    hi: "निम्नलिखित में से किस देश में बहुदलीय व्यवस्था नहीं है ?",
-    en: "Which of the following countries does not have a multiparty system ?",
+    hi: "निम्नलिखित में से किस देश में बहुदलीय व्यवस्था नहीं है?",
+    en: "Which of the following countries does not have a multiparty system?",
     opts: [
       { k: "A", hi: "भारत", en: "India" },
       { k: "B", hi: "पाकिस्तान", en: "Pakistan" },
@@ -772,8 +493,8 @@ const MCQS = [
     ]
   },
   { id: 6, sub: "Political Science", ans: "A",
-    hi: "भारत की केन्द्रीय सरकार के गठबंधन का क्या नाम है ?",
-    en: "What is the name of the coalition of Central Government of India ?",
+    hi: "भारत की केन्द्रीय सरकार के गठबंधन का क्या नाम है?",
+    en: "What is the name of the coalition of Central Government of India?",
     opts: [
       { k: "A", hi: "राष्ट्रीय जनतांत्रिक गठबंधन", en: "National Democratic Alliance" },
       { k: "B", hi: "संयुक्त प्रगतिशील गठबंधन", en: "United Progressive Alliance" },
@@ -782,8 +503,8 @@ const MCQS = [
     ]
   },
   { id: 7, sub: "Political Science", ans: "C",
-    hi: "नेपाल में लोकतंत्र को कब स्थायी रूप से बहाल किया गया ?",
-    en: "When was democracy permanently restored in Nepal ?",
+    hi: "नेपाल में लोकतंत्र को कब स्थायी रूप से बहाल किया गया?",
+    en: "When was democracy permanently restored in Nepal?",
     opts: [
       { k: "A", hi: "2006", en: "2006" },
       { k: "B", hi: "2007", en: "2007" },
@@ -792,8 +513,8 @@ const MCQS = [
     ]
   },
   { id: 8, sub: "Political Science", ans: "D",
-    hi: "लोकतंत्र का सबसे बुनियादी परिणाम क्या है ?",
-    en: "What is the most fundamental outcome of democracy ?",
+    hi: "लोकतंत्र का सबसे बुनियादी परिणाम क्या है?",
+    en: "What is the most fundamental outcome of democracy?",
     opts: [
       { k: "A", hi: "सख्त कानून", en: "Strict law" },
       { k: "B", hi: "सैन्य शक्ति", en: "Military power" },
@@ -802,8 +523,8 @@ const MCQS = [
     ]
   },
   { id: 9, sub: "Economics", ans: "C",
-    hi: "निम्न में से क्या आर्थिक गतिविधि नहीं है ?",
-    en: "Which of the following is not an economic activity ?",
+    hi: "निम्न में से क्या आर्थिक गतिविधि नहीं है?",
+    en: "Which of the following is not an economic activity?",
     opts: [
       { k: "A", hi: "कृषि", en: "Agriculture" },
       { k: "B", hi: "संचार", en: "Communication" },
@@ -812,8 +533,8 @@ const MCQS = [
     ]
   },
   { id: 10, sub: "Political Science", ans: "B",
-    hi: "भारतीय संविधान की किस अनुसूची में 22 अनुसूचित भाषाओं को स्थान दिया गया है ?",
-    en: "In which Schedule of the Constitution of India have 22 scheduled languages been given place ?",
+    hi: "भारतीय संविधान की किस अनुसूची में 22 अनुसूचित भाषाओं को स्थान दिया गया है?",
+    en: "In which Schedule of the Constitution of India have 22 scheduled languages been given place?",
     opts: [
       { k: "A", hi: "सातवीं अनुसूची", en: "Seventh Schedule" },
       { k: "B", hi: "आठवीं अनुसूची", en: "Eighth Schedule" },
@@ -822,8 +543,8 @@ const MCQS = [
     ]
   },
   { id: 11, sub: "Political Science", ans: "C",
-    hi: "निम्नलिखित में से किन दो केन्द्रशासित प्रदेशों का विलय कर दिया गया है ?",
-    en: "Which of the following two union territories have been merged ?",
+    hi: "निम्नलिखित में से किन दो केन्द्रशासित प्रदेशों का विलय कर दिया गया है?",
+    en: "Which of the following two union territories have been merged?",
     opts: [
       { k: "A", hi: "पुदुचेरी एवं लक्षद्वीप", en: "Puducherry and Lakshadweep" },
       { k: "B", hi: "जम्मू-कश्मीर एवं लद्दाख", en: "Jammu-Kashmir and Ladakh" },
@@ -832,8 +553,8 @@ const MCQS = [
     ]
   },
   { id: 12, sub: "Political Science", ans: "A",
-    hi: "स्वतंत्रता प्राप्ति से पूर्व भारत में कुल कितनी देशी रियासतें थीं ?",
-    en: "How many princely states were there in India before independence ?",
+    hi: "स्वतंत्रता प्राप्ति से पूर्व भारत में कुल कितनी देशी रियासतें थीं?",
+    en: "How many princely states were there in India before independence?",
     opts: [
       { k: "A", hi: "565", en: "565" },
       { k: "B", hi: "562", en: "562" },
@@ -842,8 +563,8 @@ const MCQS = [
     ]
   },
   { id: 13, sub: "Political Science", ans: "A",
-    hi: "ग्राम रक्षादल का गठन किस स्तर पर होता है ?",
-    en: "At what level is the Gram Raksha Dal formed ?",
+    hi: "ग्राम रक्षादल का गठन किस स्तर पर होता है?",
+    en: "At what level is the Gram Raksha Dal formed?",
     opts: [
       { k: "A", hi: "ग्राम पंचायत स्तर पर", en: "At the gram panchayat level" },
       { k: "B", hi: "प्रखंड स्तर पर", en: "At the block level" },
@@ -852,8 +573,8 @@ const MCQS = [
     ]
   },
   { id: 14, sub: "Political Science", ans: "A",
-    hi: "निम्नलिखित में से कहाँ प्रत्यक्ष लोकतंत्र पाया जाता है ?",
-    en: "In which of the following is direct democracy found ?",
+    hi: "निम्नलिखित में से कहाँ प्रत्यक्ष लोकतंत्र पाया जाता है?",
+    en: "In which of the following is direct democracy found?",
     opts: [
       { k: "A", hi: "स्विट्जरलैंड", en: "Switzerland" },
       { k: "B", hi: "भारत", en: "India" },
@@ -862,8 +583,8 @@ const MCQS = [
     ]
   },
   { id: 15, sub: "Political Science", ans: "D",
-    hi: "निर्वाचन में राजनीतिक दलों के लिए आचार संहिता का निर्माण कौन करता है ?",
-    en: "Who creates the Code of Conduct for political parties during elections ?",
+    hi: "निर्वाचन में राजनीतिक दलों के लिए आचार संहिता का निर्माण कौन करता है?",
+    en: "Who creates the Code of Conduct for political parties during elections?",
     opts: [
       { k: "A", hi: "संसद", en: "Parliament" },
       { k: "B", hi: "मंत्रिमंडल", en: "Cabinet" },
@@ -872,8 +593,8 @@ const MCQS = [
     ]
   },
   { id: 16, sub: "Geography", ans: "C",
-    hi: "डाल्मा वन्य जीव अभयारण्य कहाँ स्थित है ?",
-    en: "Where is Dalma Wildlife Sanctuary located ?",
+    hi: "डाल्मा वन्य जीव अभयारण्य कहाँ स्थित है?",
+    en: "Where is Dalma Wildlife Sanctuary located?",
     opts: [
       { k: "A", hi: "उत्तर प्रदेश", en: "Uttar Pradesh" },
       { k: "B", hi: "उत्तराखंड", en: "Uttarakhand" },
@@ -882,8 +603,8 @@ const MCQS = [
     ]
   },
   { id: 17, sub: "Geography", ans: "B",
-    hi: "खनिज पदार्थों में कौन-सा भारतीय क्षेत्र समृद्ध नहीं है ?",
-    en: "Which Indian region is not rich in minerals ?",
+    hi: "खनिज पदार्थों में कौन-सा भारतीय क्षेत्र समृद्ध नहीं है?",
+    en: "Which Indian region is not rich in minerals?",
     opts: [
       { k: "A", hi: "मालवा का पठार", en: "Malwa plateau" },
       { k: "B", hi: "गंगा का मैदान", en: "Gangetic plain" },
@@ -892,8 +613,8 @@ const MCQS = [
     ]
   },
   { id: 18, sub: "Geography", ans: "A",
-    hi: "एंथ्रासाइट कोयले के संबंध में कौन-सा कथन सत्य है ?",
-    en: "Which statement is true regarding anthracite coal ?",
+    hi: "एंथ्रासाइट कोयले के संबंध में कौन-सा कथन सत्य है?",
+    en: "Which statement is true regarding anthracite coal?",
     opts: [
       { k: "A", hi: "यह सर्वोच्च कोटि का है", en: "It is of best quality" },
       { k: "B", hi: "इसमें 30% कार्बन की मात्रा होती है", en: "It contains 30% carbon" },
@@ -902,8 +623,8 @@ const MCQS = [
     ]
   },
   { id: 19, sub: "Geography", ans: "D",
-    hi: "सीमेंट निर्माण के लिए किस कच्चे माल की आवश्यकता होती है ?",
-    en: "Which raw material is required for manufacturing cement ?",
+    hi: "सीमेंट निर्माण के लिए किस कच्चे माल की आवश्यकता होती है?",
+    en: "Which raw material is required for manufacturing cement?",
     opts: [
       { k: "A", hi: "चूनापत्थर", en: "Limestone" },
       { k: "B", hi: "बॉक्साइट", en: "Bauxite" },
@@ -912,8 +633,8 @@ const MCQS = [
     ]
   },
   { id: 20, sub: "Geography", ans: "A",
-    hi: "रबी की फसलें किस ऋतु में बोई जाती हैं ?",
-    en: "In which season are Rabi crops sown ?",
+    hi: "रबी की फसलें किस ऋतु में बोई जाती हैं?",
+    en: "In which season are Rabi crops sown?",
     opts: [
       { k: "A", hi: "शीत", en: "Winter" },
       { k: "B", hi: "ग्रीष्म", en: "Summer" },
@@ -922,8 +643,8 @@ const MCQS = [
     ]
   },
   { id: 21, sub: "Geography", ans: "A",
-    hi: "गण्डक नदी घाटी परियोजना से किस राज्य को लाभ मिलता है ?",
-    en: "Which state gets benefit from the Gandak River Valley project ?",
+    hi: "गण्डक नदी घाटी परियोजना से किस राज्य को लाभ मिलता है?",
+    en: "Which state gets benefit from the Gandak River Valley project?",
     opts: [
       { k: "A", hi: "बिहार", en: "Bihar" },
       { k: "B", hi: "उत्तर प्रदेश", en: "Uttar Pradesh" },
@@ -932,8 +653,8 @@ const MCQS = [
     ]
   },
   { id: 22, sub: "Geography", ans: "B",
-    hi: "हीराकुड बाँध किस नदी पर निर्मित है ?",
-    en: "On which river is the Hirakud Dam constructed ?",
+    hi: "हीराकुड बाँध किस नदी पर निर्मित है?",
+    en: "On which river is the Hirakud Dam constructed?",
     opts: [
       { k: "A", hi: "तुंगभद्रा", en: "Tungabhadra" },
       { k: "B", hi: "महानदी", en: "Mahanadi" },
@@ -942,8 +663,8 @@ const MCQS = [
     ]
   },
   { id: 23, sub: "Geography", ans: "B",
-    hi: "खनिज तेल उत्पादन में कौन देश अग्रणी है ?",
-    en: "Which country is the leading producer of mineral oil ?",
+    hi: "खनिज तेल उत्पादन में कौन देश अग्रणी है?",
+    en: "Which country is the leading producer of mineral oil?",
     opts: [
       { k: "A", hi: "भारत", en: "India" },
       { k: "B", hi: "संयुक्त राज्य अमेरिका", en: "United States of America" },
@@ -952,8 +673,8 @@ const MCQS = [
     ]
   },
   { id: 24, sub: "Geography", ans: "B",
-    hi: "कुल जल का कितना प्रतिशत महासागरों में है ?",
-    en: "What percentage of total water is in the ocean ?",
+    hi: "कुल जल का कितना प्रतिशत महासागरों में है?",
+    en: "What percentage of total water is in the ocean?",
     opts: [
       { k: "A", hi: "93.5", en: "93.5" },
       { k: "B", hi: "96.5", en: "96.5" },
@@ -962,8 +683,8 @@ const MCQS = [
     ]
   },
   { id: 25, sub: "Economics", ans: "C",
-    hi: "भारत में खाद्यान्नों का बफर स्टॉक कौन बनाता है ?",
-    en: "Who creates buffer stock of food grains in India ?",
+    hi: "भारत में खाद्यान्नों का बफर स्टॉक कौन बनाता है?",
+    en: "Who creates buffer stock of food grains in India?",
     opts: [
       { k: "A", hi: "नीति आयोग", en: "NITI Aayog" },
       { k: "B", hi: "नाबार्ड", en: "NABARD" },
@@ -972,8 +693,8 @@ const MCQS = [
     ]
   },
   { id: 26, sub: "Geography", ans: "B",
-    hi: "निम्नलिखित में से किस मृदा का निर्माण बेसाल्ट के विघटन से हुआ है ?",
-    en: "Which of the following soils is formed by the disintegration of basalt ?",
+    hi: "निम्नलिखित में से किस मृदा का निर्माण बेसाल्ट के विघटन से हुआ है?",
+    en: "Which of the following soils is formed by the disintegration of basalt?",
     opts: [
       { k: "A", hi: "लैटेराइट मृदा", en: "Laterite soil" },
       { k: "B", hi: "रेगुर", en: "Regur" },
@@ -982,8 +703,8 @@ const MCQS = [
     ]
   },
   { id: 27, sub: "Geography", ans: "D",
-    hi: "निम्नलिखित जैवमंडल आरक्षित क्षेत्रों में कौन बिहार में स्थित है ?",
-    en: "Which of the following Biosphere Reserve Areas is located in Bihar ?",
+    hi: "निम्नलिखित जैवमंडल आरक्षित क्षेत्रों में कौन बिहार में स्थित है?",
+    en: "Which of the following Biosphere Reserve Areas is located in Bihar?",
     opts: [
       { k: "A", hi: "सुंदरवन", en: "Sundarban" },
       { k: "B", hi: "मानस", en: "Manas" },
@@ -992,8 +713,8 @@ const MCQS = [
     ]
   },
   { id: 28, sub: "Geography", ans: "B",
-    hi: "कौन-सा इस्पात संयंत्र ब्रिटेन के सहयोग से स्थापित हुआ था ?",
-    en: "Which steel plant was established with the collaboration of Britain ?",
+    hi: "कौन-सा इस्पात संयंत्र ब्रिटेन के सहयोग से स्थापित हुआ था?",
+    en: "Which steel plant was established with the collaboration of Britain?",
     opts: [
       { k: "A", hi: "राउरकेला इस्पात संयंत्र", en: "Rourkela steel plant" },
       { k: "B", hi: "दुर्गापुर इस्पात संयंत्र", en: "Durgapur steel plant" },
@@ -1002,8 +723,8 @@ const MCQS = [
     ]
   },
   { id: 29, sub: "Geography", ans: "B",
-    hi: "हाजीपुर में किस रेलवे क्षेत्र का मुख्यालय स्थित है ?",
-    en: "The headquarters of which railway zone is located in Hajipur ?",
+    hi: "हाजीपुर में किस रेलवे क्षेत्र का मुख्यालय स्थित है?",
+    en: "The headquarters of which railway zone is located in Hajipur?",
     opts: [
       { k: "A", hi: "उत्तर-मध्य रेलवे", en: "North-Central Railway" },
       { k: "B", hi: "पूर्व-मध्य रेलवे", en: "East-Central Railway" },
@@ -1012,8 +733,8 @@ const MCQS = [
     ]
   },
   { id: 30, sub: "Geography", ans: "C",
-    hi: "बिहार राज्य जल विद्युत ऊर्जा निगम का गठन कब हुआ था ?",
-    en: "When was Bihar State Hydroelectric Power Corporation formed ?",
+    hi: "बिहार राज्य जल विद्युत ऊर्जा निगम का गठन कब हुआ था?",
+    en: "When was Bihar State Hydroelectric Power Corporation formed?",
     opts: [
       { k: "A", hi: "1940", en: "1940" },
       { k: "B", hi: "1956", en: "1956" },
@@ -1022,8 +743,8 @@ const MCQS = [
     ]
   },
   { id: 31, sub: "Geography", ans: "C",
-    hi: "अविभाजित बिहार में कौन-सा नियोजित नगर था ?",
-    en: "Which was the planned town in undivided Bihar ?",
+    hi: "अविभाजित बिहार में कौन-सा नियोजित नगर था?",
+    en: "Which was the planned town in undivided Bihar?",
     opts: [
       { k: "A", hi: "पटना", en: "Patna" },
       { k: "B", hi: "राँची", en: "Ranchi" },
@@ -1032,8 +753,8 @@ const MCQS = [
     ]
   },
   { id: 32, sub: "Geography", ans: "A",
-    hi: "तल चिह्न की सहायता से किसी स्थान विशेष की मापी गयी ऊँचाई को क्या कहा जाता है ?",
-    en: "What is the height measured at a particular place with the help of a benchmark called ?",
+    hi: "तल चिह्न की सहायता से किसी स्थान विशेष की मापी गयी ऊँचाई को क्या कहा जाता है?",
+    en: "What is the height measured at a particular place with the help of a benchmark called?",
     opts: [
       { k: "A", hi: "स्थानिक ऊँचाई", en: "Spot height" },
       { k: "B", hi: "समोच्च रेखा", en: "Contour lines" },
@@ -1042,8 +763,8 @@ const MCQS = [
     ]
   },
   { id: 33, sub: "Disaster Management", ans: "A",
-    hi: "भारत में आपदा प्रबंधन का सर्वोच्च निकाय कौन है ?",
-    en: "Which is the apex body for disaster management in India ?",
+    hi: "भारत में आपदा प्रबंधन का सर्वोच्च निकाय कौन है?",
+    en: "Which is the apex body for disaster management in India?",
     opts: [
       { k: "A", hi: "राष्ट्रीय आपदा प्रबंधन प्राधिकरण", en: "National Disaster Management Authority" },
       { k: "B", hi: "राष्ट्रीय आपदा प्रतिक्रिया बल", en: "National Disaster Response Force" },
@@ -1052,8 +773,8 @@ const MCQS = [
     ]
   },
   { id: 34, sub: "Disaster Management", ans: "C",
-    hi: "दामोदर नदी किस राज्य में बाढ़ का प्रमुख कारण है ?",
-    en: "Damodar River is the main cause of flood in which state ?",
+    hi: "दामोदर नदी किस राज्य में बाढ़ का प्रमुख कारण है?",
+    en: "Damodar River is the main cause of flood in which state?",
     opts: [
       { k: "A", hi: "बिहार", en: "Bihar" },
       { k: "B", hi: "असम", en: "Assam" },
@@ -1062,8 +783,8 @@ const MCQS = [
     ]
   },
   { id: 35, sub: "Disaster Management", ans: "C",
-    hi: "सर्वाधिक विनाशकारी भूकंपीय तरंग कौन-सी है ?",
-    en: "Which is the most destructive earthquake wave ?",
+    hi: "सर्वाधिक विनाशकारी भूकंपीय तरंग कौन-सी है?",
+    en: "Which is the most destructive earthquake wave?",
     opts: [
       { k: "A", hi: "P तरंग", en: "P-wave" },
       { k: "B", hi: "S तरंग", en: "S-wave" },
@@ -1072,8 +793,8 @@ const MCQS = [
     ]
   },
   { id: 36, sub: "Disaster Management", ans: "B",
-    hi: "बिहार में भयंकर सूखा कब पड़ा था ?",
-    en: "When did Bihar face severe drought ?",
+    hi: "बिहार में भयंकर सूखा कब पड़ा था?",
+    en: "When did Bihar face severe drought?",
     opts: [
       { k: "A", hi: "1987", en: "1987" },
       { k: "B", hi: "1966", en: "1966" },
@@ -1082,8 +803,8 @@ const MCQS = [
     ]
   },
   { id: 37, sub: "Disaster Management", ans: "D",
-    hi: "सामान्य संचार व्यवस्था के बाधित होने का क्या कारण है ?",
-    en: "What is the reason for the disruption of normal communication system ?",
+    hi: "सामान्य संचार व्यवस्था के बाधित होने का क्या कारण है?",
+    en: "What is the reason for the disruption of normal communication system?",
     opts: [
       { k: "A", hi: "केबल टूट जाना", en: "Breakage of cable" },
       { k: "B", hi: "ट्रांसमिशन टावर का क्षतिग्रस्त हो जाना", en: "Damage to transmission tower" },
@@ -1092,8 +813,8 @@ const MCQS = [
     ]
   },
   { id: 38, sub: "Disaster Management", ans: "D",
-    hi: "इंडियन नेशनल सेटेलाइट सिस्टम (इनसेट) का प्रयोग किसलिए किया जाता है ?",
-    en: "What is the Indian National Satellite System (INSAT) used for ?",
+    hi: "इंडियन नेशनल सेटेलाइट सिस्टम (इनसेट) का प्रयोग किसलिए किया जाता है?",
+    en: "What is the Indian National Satellite System (INSAT) used for?",
     opts: [
       { k: "A", hi: "दूरसंचार हेतु", en: "For telecommunication purpose" },
       { k: "B", hi: "संसाधनों की खोज एवं प्रबंधन हेतु", en: "For discovery and management of resources" },
@@ -1102,8 +823,8 @@ const MCQS = [
     ]
   },
   { id: 39, sub: "Disaster Management", ans: "D",
-    hi: "कौन-सी आपदा धीरे-धीरे आती है ?",
-    en: "Which disaster comes gradually ?",
+    hi: "कौन-सी आपदा धीरे-धीरे आती है?",
+    en: "Which disaster comes gradually?",
     opts: [
       { k: "A", hi: "बाढ़", en: "Flood" },
       { k: "B", hi: "भूकंप", en: "Earthquake" },
@@ -1112,8 +833,8 @@ const MCQS = [
     ]
   },
   { id: 40, sub: "Geography", ans: "B",
-    hi: "चाय उत्पादन के लिए किस तापक्रम परास की आवश्यकता होती है ?",
-    en: "Which temperature range is required for tea production ?",
+    hi: "चाय उत्पादन के लिए किस तापक्रम परास की आवश्यकता होती है?",
+    en: "Which temperature range is required for tea production?",
     opts: [
       { k: "A", hi: "10°C - 20°C", en: "10°C - 20°C" },
       { k: "B", hi: "20°C - 30°C", en: "20°C - 30°C" },
@@ -1122,8 +843,8 @@ const MCQS = [
     ]
   },
   { id: 41, sub: "Geography", ans: "A",
-    hi: "कौन नदी घाटी परियोजना उत्तर बिहार में नहीं है ?",
-    en: "Which river valley project is not in north Bihar ?",
+    hi: "कौन नदी घाटी परियोजना उत्तर बिहार में नहीं है?",
+    en: "Which river valley project is not in north Bihar?",
     opts: [
       { k: "A", hi: "सोन नदी घाटी परियोजना", en: "Sone River Valley Project" },
       { k: "B", hi: "गण्डक नदी घाटी परियोजना", en: "Gandak River Valley Project" },
@@ -1132,8 +853,8 @@ const MCQS = [
     ]
   },
   { id: 42, sub: "History", ans: "B",
-    hi: "यंग इटली की स्थापना किसने की ?",
-    en: "Who founded Young Italy ?",
+    hi: "यंग इटली की स्थापना किसने की?",
+    en: "Who founded Young Italy?",
     opts: [
       { k: "A", hi: "मेटरनिख", en: "Metternich" },
       { k: "B", hi: "मेजिनी", en: "Mazzini" },
@@ -1142,8 +863,8 @@ const MCQS = [
     ]
   },
   { id: 43, sub: "History", ans: "C",
-    hi: "ग्रेगोरियन कैलेंडर, जूलियन कैलेंडर से कितने दिन आगे चलता है ?",
-    en: "How many days does the Gregorian Calendar run ahead of the Julian Calendar ?",
+    hi: "ग्रेगोरियन कैलेंडर, जूलियन कैलेंडर से कितने दिन आगे चलता है?",
+    en: "How many days does the Gregorian Calendar run ahead of the Julian Calendar?",
     opts: [
       { k: "A", hi: "10 दिन", en: "10 days" },
       { k: "B", hi: "12 दिन", en: "12 days" },
@@ -1152,8 +873,8 @@ const MCQS = [
     ]
   },
   { id: 44, sub: "History", ans: "C",
-    hi: "वियतनाम, फ्रांसीसी आधिपत्य से कब स्वतंत्र हुआ ?",
-    en: "When did Vietnam become independent from French rule ?",
+    hi: "वियतनाम, फ्रांसीसी आधिपत्य से कब स्वतंत्र हुआ?",
+    en: "When did Vietnam become independent from French rule?",
     opts: [
       { k: "A", hi: "1930", en: "1930" },
       { k: "B", hi: "1935", en: "1935" },
@@ -1162,8 +883,8 @@ const MCQS = [
     ]
   },
   { id: 45, sub: "History", ans: "A",
-    hi: "कैप्टन कोंग ले के नेतृत्व में सैनिक सरकार कहाँ बनी थी ?",
-    en: "Where was the military government formed under the leadership of Captain Kong Le ?",
+    hi: "कैप्टन कोंग ले के नेतृत्व में सैनिक सरकार कहाँ बनी थी?",
+    en: "Where was the military government formed under the leadership of Captain Kong Le?",
     opts: [
       { k: "A", hi: "लाओस", en: "Laos" },
       { k: "B", hi: "उत्तरी वियतनाम", en: "Northern Vietnam" },
@@ -1172,8 +893,8 @@ const MCQS = [
     ]
   },
   { id: 46, sub: "History", ans: "C",
-    hi: "किस अधिनियम द्वारा नगरपालिका में निर्वाचित सदस्यों की संख्या घटा दी गई ?",
-    en: "By which Act was the number of elected members in the municipality reduced ?",
+    hi: "किस अधिनियम द्वारा नगरपालिका में निर्वाचित सदस्यों की संख्या घटा दी गई?",
+    en: "By which Act was the number of elected members in the municipality reduced?",
     opts: [
       { k: "A", hi: "वर्नाक्यूलर प्रेस एक्ट", en: "Vernacular Press Act" },
       { k: "B", hi: "इलबर्ट बिल", en: "Ilbert Bill" },
@@ -1182,8 +903,8 @@ const MCQS = [
     ]
   },
   { id: 47, sub: "History", ans: "B",
-    hi: "गाँधी जी ने गुरुदेव की उपाधि किसे दी ?",
-    en: "To whom did Gandhiji give the title of Gurudev ?",
+    hi: "गाँधी जी ने गुरुदेव की उपाधि किसे दी?",
+    en: "To whom did Gandhiji give the title of Gurudev?",
     opts: [
       { k: "A", hi: "गोपाल कृष्ण गोखले", en: "Gopal Krishna Gokhale" },
       { k: "B", hi: "रवीन्द्रनाथ टैगोर", en: "Rabindranath Tagore" },
@@ -1192,8 +913,8 @@ const MCQS = [
     ]
   },
   { id: 48, sub: "History", ans: "C",
-    hi: "मुसलमानों के लिए पृथक निर्वाचन की व्यवस्था किस योजना के तहत किया गया ?",
-    en: "Under which plan was the provision of separate elections for Muslims made ?",
+    hi: "मुसलमानों के लिए पृथक निर्वाचन की व्यवस्था किस योजना के तहत किया गया?",
+    en: "Under which plan was the provision of separate elections for Muslims made?",
     opts: [
       { k: "A", hi: "नेहरू रिपोर्ट", en: "Nehru Report" },
       { k: "B", hi: "मोंटेग्यू-चेम्सफोर्ड सुधार", en: "Montague-Chelmsford Reforms" },
@@ -1202,8 +923,8 @@ const MCQS = [
     ]
   },
   { id: 49, sub: "History", ans: "A",
-    hi: "निम्नलिखित में से कौन नरमपंथी नेता थे ?",
-    en: "Who among the following was a moderate leader ?",
+    hi: "निम्नलिखित में से कौन नरमपंथी नेता थे?",
+    en: "Who among the following was a moderate leader?",
     opts: [
       { k: "A", hi: "फिरोजशाह मेहता", en: "Pherozeshah Mehta" },
       { k: "B", hi: "सुभाष चन्द्र बोस", en: "Subhas Chandra Bose" },
@@ -1212,8 +933,8 @@ const MCQS = [
     ]
   },
   { id: 50, sub: "History", ans: "C",
-    hi: "निम्नलिखित में से किस बैंक की स्थापना सबसे पहले हुई ?",
-    en: "Which of the following banks was established first ?",
+    hi: "निम्नलिखित में से किस बैंक की स्थापना सबसे पहले हुई?",
+    en: "Which of the following banks was established first?",
     opts: [
       { k: "A", hi: "बैंक ऑफ इंडिया", en: "Bank of India" },
       { k: "B", hi: "इंडियन बैंक", en: "Indian Bank" },
@@ -1222,8 +943,8 @@ const MCQS = [
     ]
   },
   { id: 51, sub: "History", ans: "B",
-    hi: "किस पंचवर्षीय योजना के दौरान प्रथम वेतन बोर्ड का गठन हुआ था ?",
-    en: "During which five-year plan was the First Wage Board constituted ?",
+    hi: "किस पंचवर्षीय योजना के दौरान प्रथम वेतन बोर्ड का गठन हुआ था?",
+    en: "During which five-year plan was the First Wage Board constituted?",
     opts: [
       { k: "A", hi: "प्रथम", en: "First" },
       { k: "B", hi: "द्वितीय", en: "Second" },
@@ -1232,8 +953,8 @@ const MCQS = [
     ]
   },
   { id: 52, sub: "History", ans: "A",
-    hi: "1800 ई० में भारतीय निर्यात में सूती वस्त्र का हिस्सा कितना प्रतिशत था ?",
-    en: "What was the percentage share of cotton textiles in Indian exports in 1800 A.D. ?",
+    hi: "1800 ई० में भारतीय निर्यात में सूती वस्त्र का हिस्सा कितना प्रतिशत था?",
+    en: "What was the percentage share of cotton textiles in Indian exports in 1800 A.D.?",
     opts: [
       { k: "A", hi: "30 प्रतिशत", en: "30 per cent" },
       { k: "B", hi: "15 प्रतिशत", en: "15 per cent" },
@@ -1242,8 +963,8 @@ const MCQS = [
     ]
   },
   { id: 53, sub: "History", ans: "A",
-    hi: "निम्नलिखित में से कौन-सा पत्र ब्रिटिश सरकार का पूर्ण समर्थक था ?",
-    en: "Which of the following newspapers was a full supporter of the British Government ?",
+    hi: "निम्नलिखित में से कौन-सा पत्र ब्रिटिश सरकार का पूर्ण समर्थक था?",
+    en: "Which of the following newspapers was a full supporter of the British Government?",
     opts: [
       { k: "A", hi: "द पायनियर", en: "The Pioneer" },
       { k: "B", hi: "इंडियन मिरर", en: "Indian Mirror" },
@@ -1252,8 +973,8 @@ const MCQS = [
     ]
   },
   { id: 54, sub: "History", ans: "B",
-    hi: "ब्रिटिश को बॉम्बे किसने दिया था ?",
-    en: "Who gave Bombay to British ?",
+    hi: "ब्रिटिश को बॉम्बे किसने दिया था?",
+    en: "Who gave Bombay to British?",
     opts: [
       { k: "A", hi: "फ्रांस ने", en: "France" },
       { k: "B", hi: "पुर्तगाल ने", en: "Portugal" },
@@ -1262,8 +983,8 @@ const MCQS = [
     ]
   },
   { id: 55, sub: "History", ans: "A",
-    hi: "मुद्रण कला के आविष्कार का श्रेय किस देश को जाता है ?",
-    en: "Which country is credited with the invention of the art of printing ?",
+    hi: "मुद्रण कला के आविष्कार का श्रेय किस देश को जाता है?",
+    en: "Which country is credited with the invention of the art of printing?",
     opts: [
       { k: "A", hi: "चीन", en: "China" },
       { k: "B", hi: "जर्मनी", en: "Germany" },
@@ -1272,8 +993,8 @@ const MCQS = [
     ]
   },
   { id: 56, sub: "History", ans: "B",
-    hi: "यूरोपीय आर्थिक संघ के गठन का सुझाव सर्वप्रथम किसने दिया ?",
-    en: "Who first suggested the formation of European Economic Union ?",
+    hi: "यूरोपीय आर्थिक संघ के गठन का सुझाव सर्वप्रथम किसने दिया?",
+    en: "Who first suggested the formation of European Economic Union?",
     opts: [
       { k: "A", hi: "ब्रिटेन के प्रधानमंत्री", en: "Prime Minister of Britain" },
       { k: "B", hi: "फ्रांस के विदेश मंत्री", en: "Foreign Minister of France" },
@@ -1282,8 +1003,8 @@ const MCQS = [
     ]
   },
   { id: 57, sub: "History", ans: "B",
-    hi: "दक्षेस का मुख्यालय कहाँ है ?",
-    en: "Where is the headquarters of SAARC ?",
+    hi: "दक्षेस का मुख्यालय कहाँ है?",
+    en: "Where is the headquarters of SAARC?",
     opts: [
       { k: "A", hi: "भारत", en: "India" },
       { k: "B", hi: "नेपाल", en: "Nepal" },
@@ -1292,8 +1013,8 @@ const MCQS = [
     ]
   },
   { id: 58, sub: "History", ans: "B",
-    hi: "निम्न में से कौन चन्द्रगुप्त मौर्य के दरबार में आया था ?",
-    en: "Who among the following came to the court of Chandragupta Maurya ?",
+    hi: "निम्न में से कौन चन्द्रगुप्त मौर्य के दरबार में आया था?",
+    en: "Who among the following came to the court of Chandragupta Maurya?",
     opts: [
       { k: "A", hi: "फाह्यान", en: "Fa-Hien" },
       { k: "B", hi: "मेगस्थनीज", en: "Megasthenes" },
@@ -1302,8 +1023,8 @@ const MCQS = [
     ]
   },
   { id: 59, sub: "History", ans: "B",
-    hi: "गाँधी-इरविन पैक्ट को किस नाम से जाना जाता है ?",
-    en: "By what name is the Gandhi-Irwin pact known ?",
+    hi: "गाँधी-इरविन पैक्ट को किस नाम से जाना जाता है?",
+    en: "By what name is the Gandhi-Irwin pact known?",
     opts: [
       { k: "A", hi: "लखनऊ समझौता", en: "Lucknow Agreement" },
       { k: "B", hi: "दिल्ली समझौता", en: "Delhi Agreement" },
@@ -1312,8 +1033,8 @@ const MCQS = [
     ]
   },
   { id: 60, sub: "History", ans: "C",
-    hi: "खान अब्दुल गफ्फार खान ने किस संगठन की स्थापना की थी ?",
-    en: "Which organization was founded by Khan Abdul Ghaffar Khan ?",
+    hi: "खान अब्दुल गफ्फार खान ने किस संगठन की स्थापना की थी?",
+    en: "Which organization was founded by Khan Abdul Ghaffar Khan?",
     opts: [
       { k: "A", hi: "मुस्लिम लीग", en: "Muslim League" },
       { k: "B", hi: "जेकोबिन क्लब", en: "Jacobin Club" },
@@ -1322,8 +1043,8 @@ const MCQS = [
     ]
   },
   { id: 61, sub: "History", ans: "B",
-    hi: "साइमन कमीशन में कितने सदस्य थे ?",
-    en: "How many members were there in the Simon Commission ?",
+    hi: "साइमन कमीशन में कितने सदस्य थे?",
+    en: "How many members were there in the Simon Commission?",
     opts: [
       { k: "A", hi: "5", en: "5" },
       { k: "B", hi: "7", en: "7" },
@@ -1332,8 +1053,8 @@ const MCQS = [
     ]
   },
   { id: 62, sub: "History", ans: "B",
-    hi: "अखिल भारतीय खिलाफत आन्दोलन के अध्यक्ष कौन थे ?",
-    en: "Who was the President of the All India Khilafat movement ?",
+    hi: "अखिल भारतीय खिलाफत आन्दोलन के अध्यक्ष कौन थे?",
+    en: "Who was the President of the All India Khilafat movement?",
     opts: [
       { k: "A", hi: "मोहम्मद अली जिन्ना", en: "Muhammad Ali Jinnah" },
       { k: "B", hi: "महात्मा गाँधी", en: "Mahatma Gandhi" },
@@ -1342,8 +1063,8 @@ const MCQS = [
     ]
   },
   { id: 63, sub: "History", ans: "B",
-    hi: "गदर पार्टी की स्थापना कहाँ हुई ?",
-    en: "Where was the Ghadar Party established ?",
+    hi: "गदर पार्टी की स्थापना कहाँ हुई?",
+    en: "Where was the Ghadar Party established?",
     opts: [
       { k: "A", hi: "भारत", en: "India" },
       { k: "B", hi: "अमेरिका", en: "America" },
@@ -1352,8 +1073,8 @@ const MCQS = [
     ]
   },
   { id: 64, sub: "History", ans: "B",
-    hi: "रूस ने ब्रेस्टलिटोवस्क की संधि किससे की ?",
-    en: "With whom did Russia sign the Treaty of Brest-Litovsk ?",
+    hi: "रूस ने ब्रेस्टलिटोवस्क की संधि किससे की?",
+    en: "With whom did Russia sign the Treaty of Brest-Litovsk?",
     opts: [
       { k: "A", hi: "फ्रांस", en: "France" },
       { k: "B", hi: "जर्मनी", en: "Germany" },
@@ -1362,8 +1083,8 @@ const MCQS = [
     ]
   },
   { id: 65, sub: "History", ans: "D",
-    hi: "'रक्त और लौह की नीति' का अवलम्बन किसने किया ?",
-    en: "Who followed the 'policy of blood and iron' ?",
+    hi: "'रक्त और लौह की नीति' का अवलम्बन किसने किया?",
+    en: "Who followed the 'policy of blood and iron'?",
     opts: [
       { k: "A", hi: "मेजिनी", en: "Mazzini" },
       { k: "B", hi: "स्टालिन", en: "Stalin" },
@@ -1372,8 +1093,8 @@ const MCQS = [
     ]
   },
   { id: 66, sub: "History", ans: "B",
-    hi: "ऑस्ट्रिया का चांसलर कौन था ?",
-    en: "Who was the Chancellor of Austria ?",
+    hi: "ऑस्ट्रिया का चांसलर कौन था?",
+    en: "Who was the Chancellor of Austria?",
     opts: [
       { k: "A", hi: "बिस्मार्क", en: "Bismarck" },
       { k: "B", hi: "मेटरनिख", en: "Metternich" },
@@ -1382,8 +1103,8 @@ const MCQS = [
     ]
   },
   { id: 67, sub: "History", ans: "C",
-    hi: "जुलाई 1830 की क्रांति के फलस्वरूप फ्रांस में किसका शासन स्थापित हुआ ?",
-    en: "Whose rule was established in France as a result of the revolution of July 1830 ?",
+    hi: "जुलाई 1830 की क्रांति के फलस्वरूप फ्रांस में किसका शासन स्थापित हुआ?",
+    en: "Whose rule was established in France as a result of the revolution of July 1830?",
     opts: [
       { k: "A", hi: "चार्ल्स-X", en: "Charles - X" },
       { k: "B", hi: "चार्ल्स-II", en: "Charles - II" },
@@ -1392,8 +1113,8 @@ const MCQS = [
     ]
   },
   { id: 68, sub: "Economics", ans: "C",
-    hi: "मरम्मत पर व्यय एवं पूंजी की घिसावट को किसमें शामिल किया जाता है ?",
-    en: "Expenditure on depreciation and repair of capital is included in which of the following ?",
+    hi: "मरम्मत पर व्यय एवं पूंजी की घिसावट को किसमें शामिल किया जाता है?",
+    en: "Expenditure on depreciation and repair of capital is included in which of the following?",
     opts: [
       { k: "A", hi: "शुद्ध घरेलू उत्पाद", en: "Net Domestic Product" },
       { k: "B", hi: "शुद्ध राष्ट्रीय उत्पाद", en: "Net National Product" },
@@ -1402,8 +1123,8 @@ const MCQS = [
     ]
   },
   { id: 69, sub: "Economics", ans: "A",
-    hi: "निम्न में से किसकी जरूरतों को पूरा करने के लिए क्षेत्रीय ग्रामीण बैंक की स्थापना की गई ?",
-    en: "Regional Rural Banks were established to meet the needs of which of the following ?",
+    hi: "निम्न में से किसकी जरूरतों को पूरा करने के लिए क्षेत्रीय ग्रामीण बैंक की स्थापना की गई?",
+    en: "Regional Rural Banks were established to meet the needs of which of the following?",
     opts: [
       { k: "A", hi: "सीमान्त एवं छोटे किसानों की", en: "Marginal and small farmers" },
       { k: "B", hi: "औद्योगिक संस्थाओं / समूहों की", en: "Industrial houses" },
@@ -1412,8 +1133,8 @@ const MCQS = [
     ]
   },
   { id: 70, sub: "Economics", ans: "B",
-    hi: "सार्वजनिक कल्याण किस अर्थव्यवस्था का उद्देश्य होता है ?",
-    en: "Public welfare is the objective of which economy ?",
+    hi: "सार्वजनिक कल्याण किस अर्थव्यवस्था का उद्देश्य होता है?",
+    en: "Public welfare is the objective of which economy?",
     opts: [
       { k: "A", hi: "पूँजीवादी अर्थव्यवस्था", en: "Capitalistic economy" },
       { k: "B", hi: "समाजवादी अर्थव्यवस्था", en: "Socialistic economy" },
@@ -1422,8 +1143,8 @@ const MCQS = [
     ]
   },
   { id: 71, sub: "Economics", ans: "C",
-    hi: "स्वतंत्रता प्राप्ति के पूर्व राष्ट्रीय आय गणना का प्रयास किसने किया था ?",
-    en: "Who tried to calculate national income before independence ?",
+    hi: "स्वतंत्रता प्राप्ति के पूर्व राष्ट्रीय आय गणना का प्रयास किसने किया था?",
+    en: "Who tried to calculate national income before independence?",
     opts: [
       { k: "A", hi: "एम. एस. स्वामीनाथन", en: "M. S. Swaminathan" },
       { k: "B", hi: "के. सी. पंत", en: "K. C. Pant" },
@@ -1432,8 +1153,8 @@ const MCQS = [
     ]
   },
   { id: 72, sub: "Economics", ans: "C",
-    hi: "दोहरी गणना की समस्या का संबंध निम्नलिखित में से किससे है ?",
-    en: "The problem of double counting is related to which of the following ?",
+    hi: "दोहरी गणना की समस्या का संबंध निम्नलिखित में से किससे है?",
+    en: "The problem of double counting is related to which of the following?",
     opts: [
       { k: "A", hi: "वस्तु विनिमय", en: "Barter system" },
       { k: "B", hi: "प्रति व्यक्ति आय", en: "Per capita income" },
@@ -1442,8 +1163,8 @@ const MCQS = [
     ]
   },
   { id: 73, sub: "Economics", ans: "D",
-    hi: "निम्नलिखित में से मुद्रा की विशेषता क्या है ?",
-    en: "Which of the following is/are the characteristic(s) of money ?",
+    hi: "निम्नलिखित में से मुद्रा की विशेषता क्या है?",
+    en: "Which of the following is/are the characteristic(s) of money?",
     opts: [
       { k: "A", hi: "सामान्य स्वीकार्यता", en: "General acceptability" },
       { k: "B", hi: "विधि ग्राह्य", en: "Legal tender" },
@@ -1452,8 +1173,8 @@ const MCQS = [
     ]
   },
   { id: 74, sub: "Economics", ans: "B",
-    hi: "अर्थव्यवस्था के संतुलन के लिए क्या आवश्यक है ?",
-    en: "What is required for the equilibrium of the economy ?",
+    hi: "अर्थव्यवस्था के संतुलन के लिए क्या आवश्यक है?",
+    en: "What is required for the equilibrium of the economy?",
     opts: [
       { k: "A", hi: "उपभोग = निवेश", en: "Consumption = Investment" },
       { k: "B", hi: "बचत = निवेश", en: "Saving = Investment" },
@@ -1462,8 +1183,8 @@ const MCQS = [
     ]
   },
   { id: 75, sub: "Economics", ans: "D",
-    hi: "1980 के दशक के अंत में भारत की आर्थिक स्थिति कैसी थी ?",
-    en: "How was the economic condition of India in the late 1980's ?",
+    hi: "1980 के दशक के अंत में भारत की आर्थिक स्थिति कैसी थी?",
+    en: "How was the economic condition of India in the late 1980's?",
     opts: [
       { k: "A", hi: "आयातों में वृद्धि", en: "Increasing imports" },
       { k: "B", hi: "तेजी से बढ़ती महंगाई", en: "Rapidly rising inflation" },
@@ -1472,8 +1193,8 @@ const MCQS = [
     ]
   },
   { id: 76, sub: "Economics", ans: "C",
-    hi: "बैंकिंग सेवा किस आर्थिक क्षेत्र का भाग है ?",
-    en: "Banking service is the part of which sector ?",
+    hi: "बैंकिंग सेवा किस आर्थिक क्षेत्र का भाग है?",
+    en: "Banking service is the part of which sector?",
     opts: [
       { k: "A", hi: "प्राथमिक क्षेत्र", en: "Primary sector" },
       { k: "B", hi: "द्वितीयक क्षेत्र", en: "Secondary sector" },
@@ -1482,8 +1203,8 @@ const MCQS = [
     ]
   },
   { id: 77, sub: "Economics", ans: "B",
-    hi: "संयुक्त राष्ट्र मानव विकास कार्यक्रम द्वारा पहली मानव विकास रिपोर्ट किसके निर्देशन में तैयार की गई थी ?",
-    en: "Under whose direction was the first Human Development Report prepared by the United Nations Human Development Programme ?",
+    hi: "संयुक्त राष्ट्र मानव विकास कार्यक्रम द्वारा पहली मानव विकास रिपोर्ट किसके निर्देशन में तैयार की गई थी?",
+    en: "Under whose direction was the first Human Development Report prepared by the United Nations Human Development Programme?",
     opts: [
       { k: "A", hi: "मो० यूनुस", en: "Md. Yunus" },
       { k: "B", hi: "महबूब-उल-हक", en: "Mahbub-ul-Haq" },
@@ -1492,8 +1213,8 @@ const MCQS = [
     ]
   },
   { id: 78, sub: "Economics", ans: "A",
-    hi: "मनरेगा के तहत कितने दिनों की मजदूरी रोजगार की गारंटी है ?",
-    en: "How many days of wage employment is guaranteed under MNREGA ?",
+    hi: "मनरेगा के तहत कितने दिनों की मजदूरी रोजगार की गारंटी है?",
+    en: "How many days of wage employment is guaranteed under MNREGA?",
     opts: [
       { k: "A", hi: "100 दिन", en: "100 days" },
       { k: "B", hi: "150 दिन", en: "150 days" },
@@ -1502,8 +1223,8 @@ const MCQS = [
     ]
   },
   { id: 79, sub: "Economics", ans: "C",
-    hi: "निम्न में से क्या गैर-संस्थागत वित्त का स्रोत है ?",
-    en: "Which of the following is the source of non-institutional finance ?",
+    hi: "निम्न में से क्या गैर-संस्थागत वित्त का स्रोत है?",
+    en: "Which of the following is the source of non-institutional finance?",
     opts: [
       { k: "A", hi: "क्षेत्रीय ग्रामीण बैंक", en: "Regional Rural Bank" },
       { k: "B", hi: "भूमि विकास बैंक", en: "Land Development Bank" },
@@ -1512,8 +1233,8 @@ const MCQS = [
     ]
   },
   { id: 80, sub: "Economics", ans: "D",
-    hi: "निम्नलिखित योजनाओं में से सबसे पहले किस योजना की शुरुआत हुई ?",
-    en: "Which of the following schemes was started first ?",
+    hi: "निम्नलिखित योजनाओं में से सबसे पहले किस योजना की शुरुआत हुई?",
+    en: "Which of the following schemes was started first?",
     opts: [
       { k: "A", hi: "समेकित ग्रामीण विकास कार्यक्रम", en: "Integrated Rural Development Programme" },
       { k: "B", hi: "जवाहर रोजगार योजना", en: "Jawahar Rojgar Yojana" },
@@ -1523,124 +1244,6 @@ const MCQS = [
   }
 ];
 
-const SUBJECTIVE_SECTIONS = [
-  {
-    subject: "इतिहास / History",
-    groups: [
-      {
-        title: "लघु उत्तरीय प्रश्न (Short Answer — Answer any 3, 2 Marks each)",
-        maxHint: 3,
-        qs: [
-          { n: 1, marks: 2, hi: "चार्टर एक्ट का भारतीय व्यापार पर क्या प्रभाव पड़ा ?", en: "What effect did the Charter Act have on Indian trade ?" },
-          { n: 2, marks: 2, hi: "गिरमिटिया मजदूरी व्यवस्था क्या है ?", en: "What is indentured labour system ?" },
-          { n: 3, marks: 2, hi: "विश्वव्यापी आर्थिक मंदी का भारत पर क्या प्रभाव पड़ा ?", en: "What impact did the global economic recession have on India ?" },
-          { n: 4, marks: 2, hi: "बंगाल विभाजन की क्या प्रतिक्रिया हुई थी ?", en: "What was the reaction to the partition of Bengal ?" },
-          { n: 5, marks: 2, hi: "उपनिवेशवाद से क्या अभिप्राय है ?", en: "What is meant by colonialism ?" },
-          { n: 6, marks: 2, hi: "मेटरनिख युग से क्या तात्पर्य है ?", en: "What is meant by Metternich era ?" }
-        ]
-      },
-      {
-        title: "दीर्घ उत्तरीय प्रश्न (Long Answer — Answer any 1, 4 Marks each)",
-        maxHint: 1,
-        qs: [
-          { n: 7, marks: 4, hi: "भारत पर औद्योगीकरण का क्या प्रभाव पड़ा ? संक्षेप में वर्णन करें।", en: "What was the impact of industrialization on India ? Describe in brief." },
-          { n: 8, marks: 4, hi: "रूस की नई आर्थिक नीति मार्क्सवादी सिद्धांतों के साथ किस प्रकार एक समझौता थी ?", en: "How was Russia's new economic policy a compromise with Marxist theory ?" }
-        ]
-      }
-    ]
-  },
-  {
-    subject: "राजनीति विज्ञान / Political Science",
-    groups: [
-      {
-        title: "लघु उत्तरीय प्रश्न (Short Answer — Answer any 2, 2 Marks each)",
-        maxHint: 2,
-        qs: [
-          { n: 9, marks: 2, hi: "नर्मदा बचाओ आंदोलन का मुख्य उद्देश्य क्या था ?", en: "What was the main objective of Narmada Bachao Andolan ?" },
-          { n: 10, marks: 2, hi: "सार्वभौमिक मताधिकार से क्या अभिप्राय है ?", en: "What is meant by universal suffrage ?" },
-          { n: 11, marks: 2, hi: "लोकतांत्रिक विकेन्द्रीकरण क्या है ?", en: "What is democratic decentralization ?" },
-          { n: 12, marks: 2, hi: "भारत को धर्मनिरपेक्ष राष्ट्र क्यों कहा जाता है ?", en: "Why is India called a secular nation ?" }
-        ]
-      },
-      {
-        title: "दीर्घ उत्तरीय प्रश्न (Long Answer — Answer any 1, 4 Marks each)",
-        maxHint: 1,
-        qs: [
-          { n: 13, marks: 4, hi: "ग्रामीण विकास में पंचायती राज व्यवस्था की भूमिका पर चर्चा करें।", en: "Discuss the role of Panchayati Raj system in rural development." },
-          { n: 14, marks: 4, hi: "लोकतंत्र की सफलता हेतु उत्तरदायी कारक बताइए।", en: "Explain the factors responsible for the success of democracy." }
-        ]
-      }
-    ]
-  },
-  {
-    subject: "अर्थशास्त्र / Economics",
-    groups: [
-      {
-        title: "लघु उत्तरीय प्रश्न (Short Answer — Answer any 2, 2 Marks each)",
-        maxHint: 2,
-        qs: [
-          { n: 15, marks: 2, hi: "अर्थव्यवस्था के दो प्रमुख कार्य बताइए।", en: "State two important functions of the economy." },
-          { n: 16, marks: 2, hi: "प्रति-व्यक्ति आय को परिभाषित करें।", en: "Define per capita income." },
-          { n: 17, marks: 2, hi: "बैंकों का राष्ट्रीयकरण से क्या अभिप्राय है ?", en: "What is meant by nationalization of banks ?" },
-          { n: 18, marks: 2, hi: "दोहरी गणना से क्या अभिप्राय है ?", en: "What is meant by double counting ?" }
-        ]
-      },
-      {
-        title: "दीर्घ उत्तरीय प्रश्न (Long Answer — Answer any 1, 4 Marks each)",
-        maxHint: 1,
-        qs: [
-          { n: 19, marks: 4, hi: "देश के आर्थिक विकास में आधारिक संरचना के योगदान पर चर्चा करें।", en: "Discuss the contribution of infrastructure in the economic development of the country." },
-          { n: 20, marks: 4, hi: "मुद्रा क्या है ? मुद्रा के आर्थिक महत्व पर चर्चा करें।", en: "What is money ? Discuss the economic importance of money." }
-        ]
-      }
-    ]
-  },
-  {
-    subject: "भूगोल / Geography",
-    groups: [
-      {
-        title: "लघु उत्तरीय प्रश्न (Short Answer — Answer any 3, 2 Marks each)",
-        maxHint: 3,
-        qs: [
-          { n: 21, marks: 2, hi: "खनिज संरक्षण के दो उपाय बताइए।", en: "State two measures for mineral conservation." },
-          { n: 22, marks: 2, hi: "भारत में गोंडवाना कोयला क्षेत्रों का एक संक्षिप्त विवरण दीजिए।", en: "Give a brief account of the Gondwana coal fields." },
-          { n: 23, marks: 2, hi: "फसल चक्रण क्यों आवश्यक है ?", en: "Why is crop rotation necessary ?" },
-          { n: 24, marks: 2, hi: "हॉट स्पॉट्स निर्धारण की मुख्य शर्तें क्या हैं ?", en: "What are the main conditions for determining hot spots ?" },
-          { n: 25, marks: 2, hi: "बिहार के चार तापीय विद्युत केन्द्रों के नाम लिखें।", en: "Write the names of four thermal power plants of Bihar." },
-          { n: 26, marks: 2, hi: "भारत में सदाबहार वन कहाँ पाए जाते हैं ?", en: "Where are evergreen forests found in India ?" }
-        ]
-      },
-      {
-        title: "दीर्घ उत्तरीय प्रश्न (Long Answer — Answer any 1, 4 Marks each)",
-        maxHint: 1,
-        qs: [
-          { n: 27, marks: 4, hi: "भारत के शक्ति संसाधनों का विवरण दीजिए।", en: "Give an account of the power resources of India." },
-          { n: 28, marks: 4, hi: "सार्वजनिक और निजी क्षेत्रों के उद्योगों में अंतर स्पष्ट कीजिए।", en: "Differentiate between the public and private sector industries." }
-        ]
-      }
-    ]
-  },
-  {
-    subject: "आपदा प्रबंधन / Disaster Management",
-    groups: [
-      {
-        title: "लघु उत्तरीय प्रश्न (Short Answer — Answer any 2, 2 Marks each)",
-        maxHint: 2,
-        qs: [
-          { n: 29, marks: 2, hi: "बाढ़ भूमि की उर्वरता बढ़ाने में किस प्रकार सहायक है ?", en: "How are floods helpful in increasing the fertility of the land ?" },
-          { n: 30, marks: 2, hi: "पारिस्थितिक असंतुलन से आप क्या समझते हैं ?", en: "What do you understand by ecological imbalance ?" },
-          { n: 31, marks: 2, hi: "संचार उपग्रह किस प्रकार कार्य करता है ?", en: "How does a communication satellite work ?" },
-          { n: 32, marks: 2, hi: "मानव निर्मित आपदाओं का उल्लेख कीजिए।", en: "Mention man-made disasters." }
-        ]
-      }
-    ]
-  }
-];
-
-
-// =========================================================================
-// SAFE STORAGE
-// =========================================================================
 function lsGet(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
 function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
 function lsDel(key) { try { localStorage.removeItem(key); } catch (e) {} }
@@ -1651,11 +1254,9 @@ let state = {
   currentIndex: 0,
   answers: {},
   reviews: {},
-  subjective: {},
   endTime: null,
   startedAt: null,
   tabSwitches: 0,
-  activeSection: "A",
   isExamRunning: false
 };
 let timerInterval = null;
@@ -1665,17 +1266,12 @@ let currentReviewFilter = "all";
 
 function showToast(msg, type = "info") {
   const c = document.getElementById("toast-container");
-  const styles = {
-    info: "bg-slate-900 text-white border-slate-700",
-    warn: "bg-amber-500 text-slate-950 border-amber-400",
-    error: "bg-rose-600 text-white border-rose-500",
-    success: "bg-emerald-600 text-white border-emerald-500"
-  };
+  const styles = { info: "bg-slate-900 text-white", warn: "bg-amber-500 text-slate-950", error: "bg-rose-600 text-white", success: "bg-emerald-600 text-white" };
   const el = document.createElement("div");
-  el.className = `toast-enter px-4 py-2.5 rounded-2xl shadow-xl border text-xs sm:text-sm font-bold text-center ${styles[type] || styles.info}`;
+  el.className = `toast-enter px-4 py-2 rounded-xl shadow-lg text-xs font-bold text-center ${styles[type] || styles.info}`;
   el.textContent = msg;
   c.appendChild(el);
-  setTimeout(() => { el.remove(); }, 3400);
+  setTimeout(() => el.remove(), 2800);
 }
 
 function applyLang(lang) {
@@ -1683,12 +1279,10 @@ function applyLang(lang) {
   document.body.classList.remove("lang-hi-only", "lang-en-only");
   if (lang === "hi") document.body.classList.add("lang-hi-only");
   if (lang === "en") document.body.classList.add("lang-en-only");
-
   document.querySelectorAll(".reg-lang-btn").forEach(b => {
-    const active = b.dataset.lang === lang;
-    b.className = active
-      ? "reg-lang-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-700 shadow-sm transition"
-      : "reg-lang-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition";
+    b.className = b.dataset.lang === lang
+      ? "reg-lang-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-700 shadow-sm"
+      : "reg-lang-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600";
   });
   const sel = document.getElementById("exam-lang-select");
   if (sel) sel.value = lang;
@@ -1701,81 +1295,83 @@ function showView(viewId) {
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-function getAttemptedCount() {
-  return Object.keys(state.answers).length;
-}
+function getAttemptedCount() { return Object.keys(state.answers).length; }
 
 function renderCurrentQuestion() {
   const q = MCQS[state.currentIndex];
   if (!q) return;
 
-  document.getElementById("q-number-badge").textContent = `Q. ${q.id} / 80`;
+  document.getElementById("q-number-badge").textContent = `Q.${q.id} / ${TOTAL_MCQS}`;
   document.getElementById("q-subject-badge").textContent = q.sub;
   document.getElementById("q-text-hi").textContent = q.hi;
   document.getElementById("q-text-en").textContent = q.en;
 
   const selected = state.answers[q.id] || null;
-  document.getElementById("limit-40-banner").classList.toggle("hidden", getAttemptedCount() < MAX_MCQ_ATTEMPTS);
-
   const optsWrap = document.getElementById("options-container");
   optsWrap.innerHTML = "";
   q.opts.forEach(opt => {
     const isSel = selected === opt.k;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `opt-card w-full text-left p-4 sm:p-4.5 rounded-2xl border border-slate-200 bg-white flex items-center gap-3.5 ${isSel ? "is-selected" : ""}`;
+    btn.className = `opt-card w-full text-left px-3.5 py-3.5 sm:px-4 sm:py-4 rounded-xl border border-slate-200 bg-white flex items-center gap-3 ${isSel ? "is-selected" : ""}`;
     btn.innerHTML = `
-      <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 transition-colors ${isSel ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-600 border border-slate-200'}">${opt.k}</span>
+      <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${isSel ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-700 border border-slate-200'}">${opt.k}</span>
       <span class="space-y-0.5 min-w-0 flex-1">
-        <span class="text-hi block text-sm sm:text-base font-semibold text-slate-900 leading-snug">${opt.hi}</span>
+        <span class="text-hi block text-[15px] sm:text-base font-semibold text-slate-900 leading-snug">${opt.hi}</span>
         <span class="text-en block text-xs sm:text-sm text-slate-500 leading-snug">${opt.en}</span>
       </span>
-      ${isSel ? `<span class="w-6 h-6 rounded-full bg-indigo-700 text-white flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>` : ``}
+      ${isSel ? `<svg class="w-5 h-5 text-indigo-700 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm-1.1 14.2-3.6-3.6 1.4-1.4 2.2 2.2 4.8-4.8 1.4 1.4Z"/></svg>` : ``}
     `;
-    btn.addEventListener("click", () => selectOption(q.id, opt.k));
+    btn.addEventListener("click", () => {
+      state.answers[q.id] = opt.k;
+      saveProgress();
+      renderCurrentQuestion();
+    });
     optsWrap.appendChild(btn);
   });
 
   const markBtn = document.getElementById("btn-mark-review");
+  const markText = document.getElementById("mark-review-text");
+  const markIcon = document.getElementById("mark-review-icon");
   if (state.reviews[q.id]) {
-    markBtn.textContent = "Marked ✓";
-    markBtn.className = "px-3.5 py-2 rounded-xl text-xs font-bold border border-violet-600 text-white bg-violet-600 transition";
+    markBtn.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-violet-600 bg-violet-600 text-white text-[11px] font-bold transition";
+    markText.textContent = "Marked";
+    markIcon.setAttribute("fill", "currentColor");
   } else {
-    markBtn.textContent = "Mark Review";
-    markBtn.className = "px-3.5 py-2 rounded-xl text-xs font-bold border border-violet-200 text-violet-700 bg-violet-50 hover:bg-violet-100 transition";
+    markBtn.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-600 text-[11px] font-bold hover:border-violet-300 transition";
+    markText.textContent = "Mark";
+    markIcon.setAttribute("fill", "none");
   }
 
-  const prevBtn = document.getElementById("btn-prev-q");
-  prevBtn.disabled = state.currentIndex === 0;
-  prevBtn.classList.toggle("opacity-40", state.currentIndex === 0);
-  const nextLabel = document.getElementById("btn-next-q").querySelector("span");
-  if (nextLabel) nextLabel.textContent = state.currentIndex === MCQS.length - 1 ? "Section B" : "Next";
+  ["btn-prev-q", "btn-prev-q-desk"].forEach(id => {
+    const el = document.getElementById(id);
+    el.disabled = state.currentIndex === 0;
+    el.classList.toggle("opacity-40", state.currentIndex === 0);
+  });
+  ["btn-clear-q", "btn-clear-q-desk"].forEach(id => {
+    document.getElementById(id).classList.toggle("opacity-50", !selected);
+  });
+
+  document.getElementById("btn-next-q").querySelector("span").textContent = state.currentIndex === MCQS.length - 1 ? "Submit" : "Next";
+  document.getElementById("btn-next-q-desk").textContent = state.currentIndex === MCQS.length - 1 ? "Submit Test →" : "Save & Next →";
 
   updateCountersAndPalette();
-}
-
-function selectOption(qId, key) {
-  if (!state.answers[qId] && getAttemptedCount() >= MAX_MCQ_ATTEMPTS) {
-    showToast("BSEB Rule: अधिकतम 40 प्रश्नों का ही उत्तर दे सकते हैं!", "warn");
-    return;
-  }
-  state.answers[qId] = key;
-  saveProgress();
-  renderCurrentQuestion();
 }
 
 function updateCountersAndPalette() {
   const count = getAttemptedCount();
   const revCount = Object.keys(state.reviews).length;
-  document.getElementById("exam-mcq-count-top").textContent = `${count}/40`;
-  document.getElementById("palette-count").textContent = `${count} / 40`;
-  document.getElementById("mcq-progress-bar").style.width = `${Math.min(100, (count / MAX_MCQ_ATTEMPTS) * 100)}%`;
+  const leftCount = Math.max(0, TOTAL_MCQS - count);
+
+  document.getElementById("exam-mcq-count-top").textContent = `${count}/${TOTAL_MCQS}`;
+  document.getElementById("palette-count").textContent = `${count} / ${TOTAL_MCQS}`;
+  document.getElementById("mcq-progress-bar").style.width = `${(count / TOTAL_MCQS) * 100}%`;
   document.getElementById("pal-stat-done").textContent = count;
   document.getElementById("pal-stat-rev").textContent = revCount;
-  document.getElementById("pal-stat-left").textContent = Math.max(0, MCQS.length - count);
-
-  const subjCount = Object.values(state.subjective).filter(v => v && v.trim().length > 0).length;
-  document.getElementById("subj-total-count").textContent = `Written: ${subjCount}`;
+  document.getElementById("pal-stat-left").textContent = leftCount;
+  document.getElementById("mpal-done").textContent = count;
+  document.getElementById("mpal-rev").textContent = revCount;
+  document.getElementById("mpal-left").textContent = leftCount;
 
   ["palette-grid", "palette-grid-mobile"].forEach(gridId => {
     const grid = document.getElementById(gridId);
@@ -1787,16 +1383,15 @@ function updateCountersAndPalette() {
       const isCur = idx === state.currentIndex;
       const isAns = !!state.answers[q.id];
       const isRev = !!state.reviews[q.id];
-      let cls = "palette-btn h-9 rounded-xl font-mono-num text-xs font-bold border flex items-center justify-center ";
-      if (isRev) cls += "bg-violet-600 text-white border-violet-600 shadow-sm ";
-      else if (isAns) cls += "bg-emerald-500 text-white border-emerald-500 shadow-sm ";
-      else cls += "bg-slate-50 text-slate-600 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50 ";
+      let cls = "h-10 rounded-xl font-mono-num text-xs font-bold border flex items-center justify-center ";
+      if (isRev) cls += "bg-violet-600 text-white border-violet-600 ";
+      else if (isAns) cls += "bg-emerald-500 text-white border-emerald-500 ";
+      else cls += "bg-slate-50 text-slate-700 border-slate-200 ";
       if (isCur) cls += "ring-2 ring-indigo-700 ring-offset-2 ";
       btn.className = cls;
       btn.textContent = q.id;
       btn.addEventListener("click", () => {
         state.currentIndex = idx;
-        switchSection("A");
         renderCurrentQuestion();
         document.getElementById("modal-palette").classList.add("hidden");
       });
@@ -1805,91 +1400,23 @@ function updateCountersAndPalette() {
   });
 }
 
-function renderSubjective() {
-  const container = document.getElementById("subjective-container");
-  container.innerHTML = "";
-  SUBJECTIVE_SECTIONS.forEach(sec => {
-    const card = document.createElement("div");
-    card.className = "surface-card rounded-3xl overflow-hidden";
-    let html = `<div class="hero-mesh text-white px-5 sm:px-7 py-3.5 font-extrabold text-sm sm:text-base">${sec.subject}</div><div class="p-5 sm:p-7 space-y-6">`;
-    sec.groups.forEach(g => {
-      html += `<div class="space-y-3"><h4 class="text-xs font-bold text-indigo-800 bg-indigo-50 border border-indigo-100 px-3 py-1.5 rounded-full inline-block">${g.title}</h4>`;
-      g.qs.forEach(q => {
-        html += `
-          <div class="border border-slate-200/90 rounded-2xl p-4 bg-slate-50/50 space-y-2.5">
-            <div class="flex items-start justify-between gap-3">
-              <div class="space-y-0.5">
-                <p class="text-hi text-sm sm:text-[15px] font-bold text-slate-900"><span class="text-indigo-700 font-mono-num mr-1">Q.${q.n}</span>${q.hi}</p>
-                <p class="text-en text-xs sm:text-sm font-medium text-slate-500">${q.en}</p>
-              </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold shrink-0">${q.marks}M</span>
-            </div>
-            <textarea data-subj="${q.n}" rows="3" placeholder="यहाँ अपना उत्तर लिखें (Optional — शिक्षक इसे जाँचेंगे)..." class="subj-input w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition">${state.subjective[q.n] || ""}</textarea>
-          </div>
-        `;
-      });
-      html += `</div>`;
-    });
-    html += `</div>`;
-    card.innerHTML = html;
-    container.appendChild(card);
-  });
-
-  container.querySelectorAll(".subj-input").forEach(ta => {
-    ta.addEventListener("input", e => {
-      state.subjective[e.target.dataset.subj] = e.target.value;
-      saveProgress();
-      const subjCount = Object.values(state.subjective).filter(v => v && v.trim().length > 0).length;
-      document.getElementById("subj-total-count").textContent = `Written: ${subjCount}`;
-    });
-  });
-}
-
-function switchSection(sec) {
-  state.activeSection = sec;
-  const isA = sec === "A";
-  document.getElementById("panel-sec-a").classList.toggle("hidden", !isA);
-  document.getElementById("panel-sec-b").classList.toggle("hidden", isA);
-  document.getElementById("tab-sec-a").className = isA
-    ? "px-3 py-1 rounded-lg text-xs font-bold bg-white text-indigo-800 shadow-sm whitespace-nowrap transition"
-    : "px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 whitespace-nowrap transition";
-  document.getElementById("tab-sec-b").className = !isA
-    ? "px-3 py-1 rounded-lg text-xs font-bold bg-white text-indigo-800 shadow-sm whitespace-nowrap transition"
-    : "px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 whitespace-nowrap transition";
-}
-
 function formatMMSS(sec) {
   const s = Math.max(0, Math.floor(sec));
-  const m = Math.floor(s / 60);
-  const r = s % 60;
-  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 }
 
 function startTimer() {
   if (timerInterval) clearInterval(timerInterval);
   const tick = () => {
     const remaining = Math.floor((state.endTime - Date.now()) / 1000);
-    const disp = document.getElementById("timer-display");
-    const box = document.getElementById("timer-box");
+    document.getElementById("timer-display").textContent = formatMMSS(remaining);
     const bar = document.getElementById("timer-progress-bar");
-    if (disp) disp.textContent = formatMMSS(remaining);
-    if (bar) {
-      const pct = Math.max(0, Math.min(100, (remaining / EXAM_DURATION_SECONDS) * 100));
-      bar.style.width = `${pct}%`;
-      if (remaining <= 300) bar.className = "h-full bg-rose-600 transition-all duration-1000";
-      else if (remaining <= 600) bar.className = "h-full bg-amber-500 transition-all duration-1000";
-      else bar.className = "h-full bg-indigo-600 transition-all duration-1000";
-    }
-    if (box) {
-      box.classList.toggle("timer-critical", remaining <= 300 && remaining > 0);
-      if (remaining > 300 && remaining <= 600) {
-        box.classList.remove("bg-slate-900", "text-amber-300");
-        box.classList.add("bg-amber-500", "text-slate-950", "border-amber-500");
-      }
-    }
+    bar.style.width = `${Math.max(0, Math.min(100, (remaining / EXAM_DURATION_SECONDS) * 100))}%`;
+    bar.className = remaining <= 300 ? "h-full bg-rose-600" : remaining <= 600 ? "h-full bg-amber-500" : "h-full bg-indigo-600";
+    document.getElementById("timer-box").classList.toggle("timer-critical", remaining <= 300 && remaining > 0);
     if (remaining <= 0) {
       clearInterval(timerInterval);
-      showToast("80 मिनट समाप्त! आपका टेस्ट Auto-Submit हो रहा है...", "error");
+      showToast("80 मिनट समाप्त! Auto-Submit हो रहा है...", "error");
       finalizeAndSubmit("auto_timeout");
     }
   };
@@ -1899,31 +1426,24 @@ function startTimer() {
 
 function saveProgress() {
   lsSet(STORAGE_KEYS.ATTEMPT, {
-    student: state.student,
-    lang: state.lang,
-    answers: state.answers,
-    reviews: state.reviews,
-    subjective: state.subjective,
-    endTime: state.endTime,
-    startedAt: state.startedAt,
-    tabSwitches: state.tabSwitches
+    student: state.student, lang: state.lang, answers: state.answers,
+    reviews: state.reviews, endTime: state.endTime, startedAt: state.startedAt, tabSwitches: state.tabSwitches
   });
 }
 
 function generateVerifyId(name, score) {
   const clean = (name || "STU").replace(/[^A-Za-z]/g, "").toUpperCase().slice(0, 3) || "TKY";
-  const rand = Math.floor(1000 + Math.random() * 9000);
-  return `TKY-${clean}-${String(score).padStart(2, "0")}-${rand}`;
+  return `TKY-${clean}-${String(score).padStart(2, "0")}-${Math.floor(1000 + Math.random() * 9000)}`;
 }
 
 function calculateGrade(pct) {
-  if (pct >= 90) return { grade: "A+", remark: "Topper Performance!", status: "DISTINCTION" };
-  if (pct >= 80) return { grade: "A", remark: "Excellent Work!", status: "DISTINCTION" };
-  if (pct >= 70) return { grade: "B+", remark: "Very Good Score!", status: "FIRST DIV" };
+  if (pct >= 90) return { grade: "A+", remark: "Topper!", status: "DISTINCTION" };
+  if (pct >= 80) return { grade: "A", remark: "Excellent!", status: "DISTINCTION" };
+  if (pct >= 70) return { grade: "B+", remark: "Very Good!", status: "FIRST DIV" };
   if (pct >= 60) return { grade: "B", remark: "Good Job!", status: "FIRST DIV" };
-  if (pct >= 45) return { grade: "C", remark: "More Revision Needed", status: "SECOND DIV" };
-  if (pct >= 30) return { grade: "D", remark: "Revise Weak Chapters", status: "PASS" };
-  return { grade: "F", remark: "Needs Urgent Practice", status: "NEEDS WORK" };
+  if (pct >= 45) return { grade: "C", remark: "Revise More", status: "SECOND DIV" };
+  if (pct >= 30) return { grade: "D", remark: "Keep Going", status: "PASS" };
+  return { grade: "F", remark: "Needs Work", status: "NEEDS WORK" };
 }
 
 function finalizeAndSubmit(reason = "manual") {
@@ -1933,120 +1453,57 @@ function finalizeAndSubmit(reason = "manual") {
 
   const now = Date.now();
   const elapsedSec = Math.min(EXAM_DURATION_SECONDS, Math.max(1, Math.floor((now - (state.startedAt || now)) / 1000)));
-
-  let correct = 0;
-  let wrong = 0;
+  let correct = 0, wrong = 0;
   const subStats = {};
   MCQS.forEach(q => {
-    if (!subStats[q.sub]) subStats[q.sub] = { attempted: 0, correct: 0, wrong: 0 };
+    if (!subStats[q.sub]) subStats[q.sub] = { total: 0, attempted: 0, correct: 0, wrong: 0 };
+    subStats[q.sub].total++;
     const uAns = state.answers[q.id];
     if (uAns) {
       subStats[q.sub].attempted++;
-      if (uAns === q.ans) {
-        correct++;
-        subStats[q.sub].correct++;
-      } else {
-        wrong++;
-        subStats[q.sub].wrong++;
-      }
+      if (uAns === q.ans) { correct++; subStats[q.sub].correct++; }
+      else { wrong++; subStats[q.sub].wrong++; }
     }
   });
-
   const attempted = correct + wrong;
-  const unattempted = Math.max(0, MAX_MCQ_ATTEMPTS - attempted);
-  const pct = Math.round((correct / MAX_MCQ_ATTEMPTS) * 100);
+  const unattempted = TOTAL_MCQS - attempted;
+  const pct = Math.round((correct / TOTAL_MCQS) * 100);
   const gradeInfo = calculateGrade(pct);
-  const subjWritten = Object.values(state.subjective).filter(v => v && v.trim().length > 0).length;
 
   const report = {
     verifyId: generateVerifyId(state.student.name, correct),
-    examTitle: "BSEB 2026 Social Science (Set A, Code 111)",
-    student: state.student,
-    reason,
+    student: state.student, reason,
     submittedAt: new Date(now).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
-    elapsedText: formatMMSS(elapsedSec),
-    tabSwitches: state.tabSwitches,
-    attempted, correct, wrong, unattempted,
-    maxMarks: MAX_MCQ_ATTEMPTS,
-    pct,
-    grade: gradeInfo.grade,
-    remark: gradeInfo.remark,
-    status: gradeInfo.status,
-    subjWritten,
-    subStats,
-    answers: { ...state.answers },
-    subjective: { ...state.subjective }
+    elapsedText: formatMMSS(elapsedSec), tabSwitches: state.tabSwitches,
+    attempted, correct, wrong, unattempted, maxMarks: TOTAL_MCQS,
+    pct, grade: gradeInfo.grade, remark: gradeInfo.remark, status: gradeInfo.status,
+    subStats, answers: { ...state.answers }
   };
 
   lastSubmittedReport = report;
   lsSet(STORAGE_KEYS.SUBMITTED, report);
   lsDel(STORAGE_KEYS.ATTEMPT);
-
   renderReportCard(report);
   showView("view-report");
-  sendToWebhookIfConfigured(report);
-}
-
-async function sendToWebhookIfConfigured(report) {
-  const cfg = lsGet(STORAGE_KEYS.SETTINGS) || {};
-  const badge = document.getElementById("webhook-status-badge");
-  if (!cfg.webhookUrl || !cfg.webhookUrl.startsWith("https://")) {
-    badge.classList.add("hidden");
-    return;
-  }
-  badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800";
-  badge.textContent = "Syncing to Teacher Sheet...";
-  badge.classList.remove("hidden");
-
-  try {
-    await fetch(cfg.webhookUrl, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(report)
-    });
-    badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
-    badge.textContent = "Sent to Teacher Sheet";
-  } catch (err) {
-    badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
-    badge.textContent = "Share via WhatsApp / PNG";
-  }
 }
 
 function renderMcqReviewList(r, filter = "all") {
   const revList = document.getElementById("rc-mcq-review-list");
   revList.innerHTML = "";
-  const answeredIds = Object.keys(r.answers || {}).map(Number).sort((a, b) => a - b);
-  const filtered = answeredIds.filter(id => {
-    const q = MCQS.find(m => m.id === id);
-    if (!q) return false;
-    const ok = r.answers[id] === q.ans;
-    if (filter === "correct") return ok;
-    if (filter === "wrong") return !ok;
+  const list = MCQS.filter(q => {
+    const uAns = r.answers[q.id];
+    if (filter === "correct") return uAns === q.ans;
+    if (filter === "wrong") return !!uAns && uAns !== q.ans;
     return true;
   });
-
-  if (filtered.length === 0) {
-    revList.innerHTML = `<div class="text-xs text-slate-500 text-center py-6 bg-slate-50 rounded-2xl border border-slate-100">इस श्रेणी में कोई प्रश्न नहीं मिला।</div>`;
-    return;
-  }
-
-  filtered.forEach(id => {
-    const q = MCQS.find(m => m.id === id);
-    const uAns = r.answers[id];
+  if (!list.length) { revList.innerHTML = `<div class="text-xs text-slate-500 text-center py-5">No questions in this filter.</div>`; return; }
+  list.forEach(q => {
+    const uAns = r.answers[q.id];
     const ok = uAns === q.ans;
+    const cls = !uAns ? "bg-slate-50 border-slate-200" : ok ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200";
     const div = document.createElement("div");
-    div.className = `p-3.5 rounded-2xl border text-xs ${ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}`;
-    div.innerHTML = `
-      <div class="flex items-start justify-between gap-2 font-bold text-slate-900">
-        <span>Q.${q.id}: ${q.hi}</span>
-        <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${ok ? '+1 Correct' : '0 Wrong'}</span>
-      </div>
-      <div class="mt-1.5 flex flex-wrap gap-4 text-[11px]">
-        <span>Your Ans: <strong class="font-mono-num ${ok ? 'text-emerald-800' : 'text-rose-700'}">${uAns}</strong></span>
-        <span>Correct Ans: <strong class="font-mono-num text-emerald-800">${q.ans}</strong></span>
-      </div>
-    `;
+    div.className = `p-3 rounded-xl border text-xs ${cls}`;
+    div.innerHTML = `<div class="font-bold text-slate-900">Q.${q.id}: ${q.hi}</div><div class="mt-1 flex gap-4 text-[11px]"><span>Yours: <strong class="font-mono-num">${uAns || "Skipped"}</strong></span><span>Correct: <strong class="font-mono-num text-emerald-800">${q.ans}</strong></span></div>`;
     revList.appendChild(div);
   });
 }
@@ -2056,16 +1513,10 @@ function renderReportCard(r) {
   document.getElementById("rc-verify-id").textContent = r.verifyId;
   document.getElementById("rc-name").textContent = r.student.name || "Student";
   document.getElementById("rc-roll").textContent = r.student.roll || "N/A";
-  document.getElementById("rc-time").textContent = r.elapsedText + " / 80:00";
-
+  document.getElementById("rc-time").textContent = `${r.elapsedText} / 80:00`;
   const intEl = document.getElementById("rc-integrity");
-  if (r.tabSwitches === 0) {
-    intEl.textContent = "0 (Clean)";
-    intEl.className = "font-bold mt-1 text-emerald-700";
-  } else {
-    intEl.textContent = `${r.tabSwitches} (Flagged)`;
-    intEl.className = "font-bold mt-1 text-rose-600";
-  }
+  intEl.textContent = r.tabSwitches === 0 ? "0 (Clean)" : `${r.tabSwitches} (Flagged)`;
+  intEl.className = r.tabSwitches === 0 ? "font-bold mt-0.5 text-emerald-700" : "font-bold mt-0.5 text-rose-600";
 
   document.getElementById("rc-score").textContent = `${r.correct} / ${r.maxMarks}`;
   document.getElementById("rc-donut-center").textContent = `${r.correct}/${r.maxMarks}`;
@@ -2073,449 +1524,157 @@ function renderReportCard(r) {
   document.getElementById("rc-status").textContent = r.status;
   document.getElementById("rc-grade").textContent = r.grade;
   document.getElementById("rc-remark").textContent = r.remark;
-  document.getElementById("rc-subj-written").textContent = r.subjWritten;
-
   document.getElementById("rc-count-correct").textContent = `Correct: ${r.correct}`;
   document.getElementById("rc-count-wrong").textContent = `Wrong: ${r.wrong}`;
   document.getElementById("rc-count-skip").textContent = `Left: ${r.unattempted}`;
-  document.getElementById("rc-timestamp").textContent = `Submitted: ${r.submittedAt}${r.reason === "auto_timeout" ? " (Auto-Submitted)" : ""}`;
+  document.getElementById("rc-timestamp").textContent = `Submitted: ${r.submittedAt}`;
 
-  // Subject Bars
-  const barsWrap = document.getElementById("rc-subject-bars");
-  barsWrap.innerHTML = "";
+  const bars = document.getElementById("rc-subject-bars");
+  bars.innerHTML = "";
   Object.keys(r.subStats).forEach(sub => {
     const s = r.subStats[sub];
-    const acc = s.attempted > 0 ? Math.round((s.correct / s.attempted) * 100) : 0;
-    const row = document.createElement("div");
-    row.className = "space-y-1.5";
-    row.innerHTML = `
-      <div class="flex justify-between text-xs font-bold">
-        <span class="text-slate-700">${sub}</span>
-        <span class="font-mono-num text-slate-900">${s.correct}/${s.attempted} <span class="text-slate-400">(${acc}%)</span></span>
-      </div>
-      <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-        <div class="h-full rounded-full transition-all duration-500 ${acc >= 70 ? 'bg-emerald-500' : acc >= 40 ? 'bg-amber-500' : 'bg-rose-500'}" style="width:${s.attempted > 0 ? acc : 0}%"></div>
-      </div>
-    `;
-    barsWrap.appendChild(row);
+    const acc = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+    bars.innerHTML += `<div class="space-y-1"><div class="flex justify-between text-xs font-bold"><span>${sub}</span><span class="font-mono-num">${s.correct}/${s.total} (${acc}%)</span></div><div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full ${acc >= 70 ? 'bg-emerald-500' : acc >= 40 ? 'bg-amber-500' : 'bg-rose-500'}" style="width:${acc}%"></div></div></div>`;
   });
 
-  // Donut Chart
   const ctx = document.getElementById("rc-chart").getContext("2d");
   if (reportChartInstance) reportChartInstance.destroy();
   reportChartInstance = new Chart(ctx, {
     type: "doughnut",
-    data: {
-      labels: ["Correct", "Wrong", "Unattempted"],
-      datasets: [{
-        data: [r.correct, r.wrong, r.unattempted],
-        backgroundColor: ["#10b981", "#f43f5e", "#e2e8f0"],
-        borderWidth: 3,
-        borderColor: "#ffffff"
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      cutout: "72%",
-      plugins: { legend: { display: false }, tooltip: { enabled: true } }
-    }
+    data: { labels: ["Correct", "Wrong", "Left"], datasets: [{ data: [r.correct, r.wrong, r.unattempted], backgroundColor: ["#10b981", "#f43f5e", "#e2e8f0"], borderWidth: 2, borderColor: "#fff" }] },
+    options: { responsive: true, maintainAspectRatio: false, cutout: "72%", plugins: { legend: { display: false } } }
   });
-
   renderMcqReviewList(r, currentReviewFilter);
-
-  const sWrap = document.getElementById("rc-subj-review-wrap");
-  const sList = document.getElementById("rc-subj-review-list");
-  const sKeys = Object.keys(r.subjective || {}).filter(k => (r.subjective[k] || "").trim().length > 0);
-  if (sKeys.length > 0) {
-    sWrap.classList.remove("hidden");
-    sList.innerHTML = "";
-    sKeys.sort((a, b) => Number(a) - Number(b)).forEach(k => {
-      const div = document.createElement("div");
-      div.className = "p-3.5 rounded-2xl border border-indigo-200 bg-indigo-50/50 text-xs";
-      div.innerHTML = `<div class="font-bold text-indigo-900">Subjective Q.${k}</div><p class="mt-1 text-slate-700 whitespace-pre-wrap">${r.subjective[k]}</p>`;
-      sList.appendChild(div);
-    });
-  } else {
-    sWrap.classList.add("hidden");
-  }
 }
 
 function buildReportSummaryText(r) {
-  let txt = `*TKY Pathshala — Official Test Report Card*\n`;
-  txt += `Exam: BSEB 2026 Social Science (Set A, Code 111)\n`;
-  txt += `Verification ID: ${r.verifyId}\n`;
-  txt += `---------------------------\n`;
-  txt += `Name: ${r.student.name}\n`;
-  if (r.student.roll) txt += `Roll/Batch: ${r.student.roll}\n`;
-  if (r.student.phone) txt += `Phone: ${r.student.phone}\n`;
-  txt += `Time Taken: ${r.elapsedText} / 80:00\n`;
-  txt += `Tab Switches: ${r.tabSwitches}\n`;
-  txt += `---------------------------\n`;
-  txt += `*Objective Score: ${r.correct} / ${r.maxMarks} (${r.pct}%)*\n`;
-  txt += `Grade: ${r.grade} (${r.status})\n`;
-  txt += `Correct: ${r.correct} | Wrong: ${r.wrong} | Left: ${r.unattempted}\n`;
-  txt += `Subjective Written: ${r.subjWritten} questions\n`;
-  txt += `---------------------------\n`;
-  txt += `Submitted: ${r.submittedAt}\n`;
-  return txt;
+  return `*TKY Pathshala — Official Test Report Card*\nExam: BSEB 2026 Social Science (80 MCQs, Set A)\nID: ${r.verifyId}\nName: ${r.student.name}\nRoll: ${r.student.roll || "N/A"}\nScore: *${r.correct}/${r.maxMarks} (${r.pct}%)* | Grade: ${r.grade} (${r.status})\nCorrect: ${r.correct} | Wrong: ${r.wrong} | Left: ${r.unattempted}\nTime: ${r.elapsedText} | Tab Switches: ${r.tabSwitches}\nSubmitted: ${r.submittedAt}`;
 }
 
 function downloadReportCardPNG() {
-  const r = lastSubmittedReport;
-  if (!r) return;
-  const c = document.createElement("canvas");
-  c.width = 960;
-  c.height = 660;
+  const r = lastSubmittedReport; if (!r) return;
+  const c = document.createElement("canvas"); c.width = 900; c.height = 580;
   const ctx = c.getContext("2d");
-
-  ctx.fillStyle = "#f4f6fb";
-  ctx.fillRect(0, 0, 960, 660);
-
-  // Header
-  const grad = ctx.createLinearGradient(0, 0, 960, 150);
-  grad.addColorStop(0, "#0b1120");
-  grad.addColorStop(1, "#1e1b4b");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 960, 152);
-
-  // Accent bar
-  const aGrad = ctx.createLinearGradient(0, 0, 960, 0);
-  aGrad.addColorStop(0, "#4f46e5");
-  aGrad.addColorStop(0.5, "#f59e0b");
-  aGrad.addColorStop(1, "#10b981");
-  ctx.fillStyle = aGrad;
-  ctx.fillRect(0, 0, 960, 6);
-
-  ctx.fillStyle = "#fbbf24";
-  ctx.fillRect(42, 42, 66, 66);
-  ctx.fillStyle = "#0f172a";
-  ctx.font = "bold 24px sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("TKY", 75, 84);
-
-  ctx.textAlign = "left";
-  ctx.fillStyle = "#fbbf24";
-  ctx.font = "bold 13px sans-serif";
-  ctx.fillText("OFFICIAL EXAM REPORT CARD • DAHAAD BATCH 2027", 128, 62);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "bold 28px sans-serif";
-  ctx.fillText("TKY Pathshala — SST 2026 (Set A)", 128, 95);
-  ctx.fillStyle = "#c7d2fe";
-  ctx.font = "13px sans-serif";
-  ctx.fillText(`Verification ID: ${r.verifyId}  |  Submitted: ${r.submittedAt}`, 128, 120);
-
-  // Student Box
-  ctx.fillStyle = "#ffffff";
-  ctx.strokeStyle = "#e2e8f0";
-  ctx.lineWidth = 2;
-  ctx.fillRect(42, 180, 876, 88);
-  ctx.strokeRect(42, 180, 876, 88);
-
-  ctx.fillStyle = "#64748b";
-  ctx.font = "bold 11px sans-serif";
-  ctx.fillText("STUDENT NAME", 66, 208);
-  ctx.fillText("ROLL / BATCH", 380, 208);
-  ctx.fillText("TIME TAKEN", 610, 208);
-  ctx.fillText("TAB SWITCHES", 760, 208);
-
-  ctx.fillStyle = "#0f172a";
-  ctx.font = "bold 20px sans-serif";
-  ctx.fillText((r.student.name || "Student").slice(0, 24), 66, 240);
-  ctx.fillText((r.student.roll || "N/A").slice(0, 14), 380, 240);
-  ctx.fillText(r.elapsedText, 610, 240);
-  ctx.fillStyle = r.tabSwitches === 0 ? "#059669" : "#e11d48";
-  ctx.fillText(`${r.tabSwitches}`, 760, 240);
-
-  const cards = [
-    { label: "OBJECTIVE SCORE", val: `${r.correct} / 40`, bg: "#3730a3", fg: "#ffffff" },
-    { label: "ACCURACY", val: `${r.pct}%`, bg: "#ecfdf5", fg: "#065f46" },
-    { label: "GRADE", val: r.grade, bg: "#fffbeb", fg: "#92400e" },
-    { label: "SUBJECTIVE", val: `${r.subjWritten} Qs`, bg: "#ffffff", fg: "#0f172a" }
-  ];
-  cards.forEach((cd, i) => {
-    const x = 42 + i * 224;
-    ctx.fillStyle = cd.bg;
-    ctx.fillRect(x, 294, 204, 112);
-    ctx.strokeStyle = "#e2e8f0";
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(x, 294, 204, 112);
-    ctx.fillStyle = i === 0 ? "#c7d2fe" : "#64748b";
-    ctx.font = "bold 11px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(cd.label, x + 102, 326);
-    ctx.fillStyle = cd.fg;
-    ctx.font = "bold 36px sans-serif";
-    ctx.fillText(cd.val, x + 102, 376);
-  });
-
-  ctx.textAlign = "left";
-  ctx.fillStyle = "#0f172a";
-  ctx.font = "bold 16px sans-serif";
-  ctx.fillText("Subject-wise Accuracy", 46, 444);
-  let y = 474;
+  ctx.fillStyle = "#f5f7fb"; ctx.fillRect(0, 0, 900, 580);
+  ctx.fillStyle = "#1e1b4b"; ctx.fillRect(0, 0, 900, 138);
+  ctx.fillStyle = "#fbbf24"; ctx.fillRect(36, 36, 62, 62);
+  ctx.fillStyle = "#0f172a"; ctx.font = "bold 22px sans-serif"; ctx.textAlign = "center"; ctx.fillText("TKY", 67, 75);
+  ctx.textAlign = "left"; ctx.fillStyle = "#ffffff"; ctx.font = "bold 26px sans-serif"; ctx.fillText("TKY Pathshala — Official Report Card", 118, 72);
+  ctx.fillStyle = "#c7d2fe"; ctx.font = "14px sans-serif"; ctx.fillText(`Verify ID: ${r.verifyId}  |  ${r.submittedAt}`, 118, 102);
+  ctx.fillStyle = "#0f172a"; ctx.font = "bold 22px sans-serif"; ctx.fillText(`Name: ${r.student.name}   |   Score: ${r.correct}/${r.maxMarks} (${r.pct}%)   |   Grade: ${r.grade}`, 40, 198);
+  ctx.font = "16px sans-serif"; ctx.fillStyle = "#475569";
+  ctx.fillText(`Correct: ${r.correct}  |  Wrong: ${r.wrong}  |  Left: ${r.unattempted}  |  Time: ${r.elapsedText}  |  Tab Switches: ${r.tabSwitches}`, 40, 234);
+  let y = 298;
   Object.keys(r.subStats).forEach(sub => {
     const s = r.subStats[sub];
-    const acc = s.attempted > 0 ? Math.round((s.correct / s.attempted) * 100) : 0;
-    ctx.fillStyle = "#334155";
-    ctx.font = "bold 13px sans-serif";
-    ctx.fillText(sub, 46, y);
-    ctx.fillStyle = "#e2e8f0";
-    ctx.fillRect(264, y - 12, 480, 15);
-    ctx.fillStyle = acc >= 70 ? "#10b981" : acc >= 40 ? "#f59e0b" : "#f43f5e";
-    ctx.fillRect(264, y - 12, (480 * acc) / 100, 15);
-    ctx.fillStyle = "#0f172a";
-    ctx.fillText(`${s.correct}/${s.attempted} (${acc}%)`, 768, y);
-    y += 30;
+    const acc = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+    ctx.fillStyle = "#1e293b"; ctx.font = "bold 15px sans-serif"; ctx.fillText(sub, 40, y);
+    ctx.fillStyle = "#e2e8f0"; ctx.fillRect(250, y - 13, 460, 16);
+    ctx.fillStyle = acc >= 70 ? "#10b981" : acc >= 40 ? "#f59e0b" : "#f43f5e"; ctx.fillRect(250, y - 13, (460 * acc) / 100, 16);
+    ctx.fillStyle = "#0f172a"; ctx.fillText(`${s.correct}/${s.total} (${acc}%)`, 730, y);
+    y += 42;
   });
-
-  ctx.fillStyle = "#64748b";
-  ctx.font = "12px sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("Verified by TKY Pathshala Exam Portal • Single-Attempt Official Scorecard", 480, 634);
-
-  const link = document.createElement("a");
-  link.download = `ReportCard_${(r.student.name || "Student").replace(/\s+/g, "_")}_${r.verifyId}.png`;
-  link.href = c.toDataURL("image/png");
-  link.click();
-  showToast("Report Card PNG downloaded!", "success");
+  const a = document.createElement("a"); a.download = `ReportCard_${r.verifyId}.png`; a.href = c.toDataURL("image/png"); a.click();
+  showToast("PNG Downloaded!", "success");
 }
 
-function copyText(text, successMsg = "Copied!") {
+function copyText(text, msg = "Copied!") {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showToast(successMsg, "success")).catch(() => fallbackCopy(text, successMsg));
-  } else fallbackCopy(text, successMsg);
+    navigator.clipboard.writeText(text).then(() => showToast(msg, "success")).catch(() => fallbackCopy(text, msg));
+  } else fallbackCopy(text, msg);
 }
-function fallbackCopy(text, successMsg) {
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand("copy"); showToast(successMsg, "success"); } catch (e) { showToast("Copy failed", "error"); }
+function fallbackCopy(text, msg) {
+  const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); showToast(msg, "success"); } catch (e) {}
   ta.remove();
 }
 
-function openTeacherModal() {
-  document.getElementById("modal-teacher").classList.remove("hidden");
-  document.getElementById("teacher-pin-gate").classList.remove("hidden");
-  document.getElementById("teacher-panel-body").classList.add("hidden");
-  document.getElementById("teacher-pin-input").value = "";
-}
-
-const GAS_SCRIPT_SNIPPET = `function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var d = JSON.parse(e.postData.contents);
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["Time","VerifyID","Name","Roll","Phone","Score/40","Percent","Grade","Correct","Wrong","Left","TabSwitches","Duration","SubjectiveWritten"]);
-  }
-  sheet.appendRow([d.submittedAt, d.verifyId, d.student.name, d.student.roll, d.student.phone, d.correct, d.pct+"%", d.grade, d.correct, d.wrong, d.unattempted, d.tabSwitches, d.elapsedText, d.subjWritten]);
-  return ContentService.createTextOutput("OK");
-}`;
-
-function updateTabSwitchBadge() {
-  const numEl = document.getElementById("tab-switch-num");
-  const dotEl = document.getElementById("tab-switch-dot");
-  if (numEl) numEl.textContent = state.tabSwitches;
-  if (dotEl) dotEl.className = state.tabSwitches > 0 ? "w-1.5 h-1.5 rounded-full bg-rose-500" : "w-1.5 h-1.5 rounded-full bg-emerald-500";
-}
-
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && state.isExamRunning) {
-    state.tabSwitches++;
-    updateTabSwitchBadge();
-    saveProgress();
-    showToast(`Tab switch detected (${state.tabSwitches}) — Report Card में दर्ज होगा।`, "error");
-  }
+  if (document.hidden && state.isExamRunning) { state.tabSwitches++; saveProgress(); showToast(`Tab switch (${state.tabSwitches}) logged!`, "error"); }
 });
-
-document.addEventListener("contextmenu", e => {
-  if (state.isExamRunning) e.preventDefault();
-});
+document.addEventListener("contextmenu", e => { if (state.isExamRunning) e.preventDefault(); });
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".reg-lang-btn").forEach(btn => {
-    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
-  });
+  document.querySelectorAll(".reg-lang-btn").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
   document.getElementById("exam-lang-select").addEventListener("change", e => applyLang(e.target.value));
 
   document.getElementById("register-form").addEventListener("submit", e => {
     e.preventDefault();
-    const existingSubmitted = lsGet(STORAGE_KEYS.SUBMITTED);
-    if (existingSubmitted) {
-      showToast("आप यह टेस्ट पहले ही दे चुके हैं! दोबारा प्रयास संभव नहीं है।", "error");
-      renderReportCard(existingSubmitted);
-      showView("view-report");
-      return;
-    }
+    const submitted = lsGet(STORAGE_KEYS.SUBMITTED);
+    if (submitted) { renderReportCard(submitted); showView("view-report"); return; }
     const name = document.getElementById("stu-name").value.trim();
-    if (!name) { showToast("कृपया अपना पूरा नाम लिखें!", "warn"); return; }
-    state.student = {
-      name,
-      roll: document.getElementById("stu-roll").value.trim(),
-      phone: document.getElementById("stu-phone").value.trim()
-    };
+    if (!name) return showToast("अपना नाम लिखें!", "warn");
+    state.student = { name, roll: document.getElementById("stu-roll").value.trim(), phone: document.getElementById("stu-phone").value.trim() };
     state.startedAt = Date.now();
     state.endTime = state.startedAt + EXAM_DURATION_SECONDS * 1000;
-    state.answers = {};
-    state.reviews = {};
-    state.subjective = {};
-    state.tabSwitches = 0;
-    state.currentIndex = 0;
-    state.isExamRunning = true;
-
+    state.answers = {}; state.reviews = {}; state.tabSwitches = 0; state.currentIndex = 0; state.isExamRunning = true;
     document.getElementById("exam-student-label").textContent = state.student.name;
-    updateTabSwitchBadge();
-    saveProgress();
-    renderSubjective();
-    renderCurrentQuestion();
-    switchSection("A");
-    showView("view-exam");
-    startTimer();
-    showToast("परीक्षा शुरू! Best of Luck.", "success");
+    saveProgress(); renderCurrentQuestion(); showView("view-exam"); startTimer();
   });
 
-  document.getElementById("btn-prev-q").addEventListener("click", () => {
-    if (state.currentIndex > 0) { state.currentIndex--; renderCurrentQuestion(); }
-  });
-  document.getElementById("btn-next-q").addEventListener("click", () => {
-    if (state.currentIndex < MCQS.length - 1) { state.currentIndex++; renderCurrentQuestion(); }
-    else switchSection("B");
-  });
-  document.getElementById("btn-clear-q").addEventListener("click", () => {
-    const q = MCQS[state.currentIndex];
-    delete state.answers[q.id];
-    saveProgress();
-    renderCurrentQuestion();
-  });
-  document.getElementById("btn-mark-review").addEventListener("click", () => {
-    const q = MCQS[state.currentIndex];
-    if (state.reviews[q.id]) delete state.reviews[q.id];
-    else state.reviews[q.id] = true;
-    saveProgress();
-    renderCurrentQuestion();
-  });
-
-  document.getElementById("tab-sec-a").addEventListener("click", () => switchSection("A"));
-  document.getElementById("tab-sec-b").addEventListener("click", () => switchSection("B"));
-
-  document.getElementById("btn-toggle-palette").addEventListener("click", () => {
-    updateCountersAndPalette();
-    document.getElementById("modal-palette").classList.remove("hidden");
-  });
-  document.getElementById("btn-close-palette").addEventListener("click", () => {
+  const openSub = () => {
     document.getElementById("modal-palette").classList.add("hidden");
-  });
-
-  const openSubmitModal = () => {
-    document.getElementById("modal-palette").classList.add("hidden");
-    const subjCount = Object.values(state.subjective).filter(v => v && v.trim().length > 0).length;
-    const rem = Math.floor((state.endTime - Date.now()) / 1000);
-    document.getElementById("mod-mcq-done").textContent = `${getAttemptedCount()} / 40`;
-    document.getElementById("mod-subj-done").textContent = `${subjCount}`;
-    document.getElementById("mod-time-left").textContent = formatMMSS(rem);
-    document.getElementById("mod-tab-sw").textContent = `${state.tabSwitches}`;
+    document.getElementById("mod-mcq-done").textContent = `${getAttemptedCount()}/${TOTAL_MCQS}`;
+    document.getElementById("mod-time-left").textContent = formatMMSS(Math.floor((state.endTime - Date.now()) / 1000));
+    document.getElementById("mod-tab-sw").textContent = state.tabSwitches;
     document.getElementById("modal-submit").classList.remove("hidden");
   };
-  document.getElementById("btn-submit-top").addEventListener("click", openSubmitModal);
-  document.getElementById("btn-submit-sidebar").addEventListener("click", openSubmitModal);
-  document.getElementById("btn-submit-subj").addEventListener("click", openSubmitModal);
-  document.getElementById("btn-submit-mobile-drawer").addEventListener("click", openSubmitModal);
-  document.getElementById("btn-cancel-submit").addEventListener("click", () => {
-    document.getElementById("modal-submit").classList.add("hidden");
+
+  const goPrev = () => { if (state.currentIndex > 0) { state.currentIndex--; renderCurrentQuestion(); } };
+  const goNext = () => { if (state.currentIndex < MCQS.length - 1) { state.currentIndex++; renderCurrentQuestion(); } else openSub(); };
+  const doClear = () => { delete state.answers[MCQS[state.currentIndex].id]; saveProgress(); renderCurrentQuestion(); };
+
+  document.getElementById("btn-prev-q").addEventListener("click", goPrev);
+  document.getElementById("btn-prev-q-desk").addEventListener("click", goPrev);
+  document.getElementById("btn-next-q").addEventListener("click", goNext);
+  document.getElementById("btn-next-q-desk").addEventListener("click", goNext);
+  document.getElementById("btn-clear-q").addEventListener("click", doClear);
+  document.getElementById("btn-clear-q-desk").addEventListener("click", doClear);
+
+  document.getElementById("btn-mark-review").addEventListener("click", () => {
+    const id = MCQS[state.currentIndex].id;
+    if (state.reviews[id]) delete state.reviews[id]; else state.reviews[id] = true;
+    saveProgress(); renderCurrentQuestion();
   });
+
+  document.getElementById("btn-toggle-palette").addEventListener("click", () => { updateCountersAndPalette(); document.getElementById("modal-palette").classList.remove("hidden"); });
+  document.getElementById("btn-close-palette").addEventListener("click", () => document.getElementById("modal-palette").classList.add("hidden"));
+
+  ["btn-submit-top", "btn-submit-sidebar", "btn-submit-mobile-drawer"].forEach(id => document.getElementById(id).addEventListener("click", openSub));
+  document.getElementById("btn-cancel-submit").addEventListener("click", () => document.getElementById("modal-submit").classList.add("hidden"));
   document.getElementById("btn-confirm-submit").addEventListener("click", () => finalizeAndSubmit("manual"));
 
   document.getElementById("btn-send-whatsapp").addEventListener("click", () => {
     if (!lastSubmittedReport) return;
-    const cfg = lsGet(STORAGE_KEYS.SETTINGS) || {};
-    const phone = (cfg.waNumber || "").replace(/[^0-9]/g, "");
-    const txt = encodeURIComponent(buildReportSummaryText(lastSubmittedReport));
-    const url = phone ? `https://wa.me/${phone}?text=${txt}` : `https://wa.me/?text=${txt}`;
-    window.open(url, "_blank", "noopener");
+    window.open(`https://wa.me/${TEACHER_WA_NUMBER}?text=${encodeURIComponent(buildReportSummaryText(lastSubmittedReport))}`, "_blank", "noopener");
   });
   document.getElementById("btn-download-png").addEventListener("click", downloadReportCardPNG);
   document.getElementById("btn-print-pdf").addEventListener("click", () => window.print());
-  document.getElementById("btn-copy-report").addEventListener("click", () => {
-    if (lastSubmittedReport) copyText(buildReportSummaryText(lastSubmittedReport), "Report Card text copied!");
-  });
+  document.getElementById("btn-copy-report").addEventListener("click", () => lastSubmittedReport && copyText(buildReportSummaryText(lastSubmittedReport), "Copied!"));
   document.getElementById("btn-toggle-review").addEventListener("click", () => {
-    const body = document.getElementById("rc-review-body");
-    const hidden = body.classList.toggle("hidden");
-    document.getElementById("btn-toggle-review").textContent = hidden ? "Show Details ▼" : "Hide Details ▲";
+    const h = document.getElementById("rc-review-body").classList.toggle("hidden");
+    document.getElementById("btn-toggle-review").textContent = h ? "Show Details ▼" : "Hide Details ▲";
   });
-
-  document.querySelectorAll(".rev-filter-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      currentReviewFilter = btn.dataset.filter;
-      document.querySelectorAll(".rev-filter-btn").forEach(b => {
-        const active = b.dataset.filter === currentReviewFilter;
-        b.className = active
-          ? "rev-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-700 text-white"
-          : "rev-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200";
-      });
-      if (lastSubmittedReport) renderMcqReviewList(lastSubmittedReport, currentReviewFilter);
+  document.querySelectorAll(".rev-filter-btn").forEach(btn => btn.addEventListener("click", () => {
+    currentReviewFilter = btn.dataset.filter;
+    document.querySelectorAll(".rev-filter-btn").forEach(b => {
+      b.className = b.dataset.filter === currentReviewFilter
+        ? "rev-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-700 text-white"
+        : "rev-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600";
     });
-  });
+    if (lastSubmittedReport) renderMcqReviewList(lastSubmittedReport, currentReviewFilter);
+  }));
 
-  document.getElementById("btn-open-teacher-reg").addEventListener("click", openTeacherModal);
-  document.getElementById("btn-open-teacher-report").addEventListener("click", openTeacherModal);
-  document.getElementById("btn-close-teacher").addEventListener("click", () => {
-    document.getElementById("modal-teacher").classList.add("hidden");
-  });
-  document.getElementById("btn-unlock-teacher").addEventListener("click", () => {
-    const pin = document.getElementById("teacher-pin-input").value.trim();
-    if (pin === TEACHER_PIN) {
-      document.getElementById("teacher-pin-gate").classList.add("hidden");
-      document.getElementById("teacher-panel-body").classList.remove("hidden");
-      const cfg = lsGet(STORAGE_KEYS.SETTINGS) || {};
-      document.getElementById("set-wa-number").value = cfg.waNumber || "";
-      document.getElementById("set-webhook-url").value = cfg.webhookUrl || "";
-    } else showToast("Wrong Teacher PIN!", "error");
-  });
-  document.getElementById("btn-save-teacher-settings").addEventListener("click", () => {
-    lsSet(STORAGE_KEYS.SETTINGS, {
-      waNumber: document.getElementById("set-wa-number").value.trim(),
-      webhookUrl: document.getElementById("set-webhook-url").value.trim()
-    });
-    showToast("Teacher Settings Saved!", "success");
-  });
-  document.getElementById("btn-copy-gas-code").addEventListener("click", () => {
-    copyText(GAS_SCRIPT_SNIPPET, "Google Apps Script copied!");
-  });
-  document.getElementById("btn-reset-device-lock").addEventListener("click", () => {
-    lsDel(STORAGE_KEYS.SUBMITTED);
-    lsDel(STORAGE_KEYS.ATTEMPT);
-    if (timerInterval) clearInterval(timerInterval);
-    state.isExamRunning = false;
-    document.getElementById("modal-teacher").classList.add("hidden");
-    showView("view-register");
-    showToast("Device Attempt Lock Reset!", "success");
-  });
-
-  const submitted = lsGet(STORAGE_KEYS.SUBMITTED);
-  const inProgress = lsGet(STORAGE_KEYS.ATTEMPT);
-  if (submitted) {
-    renderReportCard(submitted);
-    showView("view-report");
-  } else if (inProgress && inProgress.endTime) {
-    state = { ...state, ...inProgress, isExamRunning: true };
+  const sub = lsGet(STORAGE_KEYS.SUBMITTED);
+  const prog = lsGet(STORAGE_KEYS.ATTEMPT);
+  if (sub) { renderReportCard(sub); showView("view-report"); }
+  else if (prog && prog.endTime) {
+    state = { ...state, ...prog, isExamRunning: true };
     applyLang(state.lang || "both");
     document.getElementById("exam-student-label").textContent = state.student.name || "Student";
-    updateTabSwitchBadge();
-    if (Date.now() >= state.endTime) {
-      finalizeAndSubmit("auto_timeout");
-    } else {
-      renderSubjective();
-      renderCurrentQuestion();
-      switchSection("A");
-      showView("view-exam");
-      startTimer();
-      showToast("पिछला अधूरा टेस्ट वहीं से जारी किया गया!", "info");
-    }
-  } else {
-    applyLang("both");
-    showView("view-register");
-  }
+    if (Date.now() >= state.endTime) finalizeAndSubmit("auto_timeout");
+    else { renderCurrentQuestion(); showView("view-exam"); startTimer(); }
+  } else { applyLang("both"); showView("view-register"); }
 });
 </script>
 </body>
